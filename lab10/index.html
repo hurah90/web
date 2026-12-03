@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаб 10 · Цомог</title>
+<meta name="description" content="Лаб 10: функц, массив, объект, class Album ашиглан зургийн цомгийн өгөгдөл боловсруулах.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="wrap head">
+  <h1>Монголын байгаль</h1>
+  <p>Лаб 10: функц, массив, объект, class Album</p>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Шүүлтүүр">
+    <label class="ctl">Хайх
+      <input id="q" type="search" placeholder="Нэр, газар, шошго" autocomplete="off">
+    </label>
+    <label class="ctl">Газар
+      <select id="place"><option value="">Бүгд</option></select>
+    </label>
+    <label class="ctl">Эрэмбэ
+      <select id="sort">
+        <option value="date:desc">Шинэ нь эхэндээ</option>
+        <option value="date:asc">Хуучин нь эхэндээ</option>
+        <option value="likes:desc">Их like-тай нь эхэндээ</option>
+        <option value="title:asc">Нэрээр</option>
+      </select>
+    </label>
+    <button id="reset" type="button" class="btn btn--ghost">Анхны байдалд</button>
+  </section>
+
+  <p id="stats" class="stats" aria-live="polite"></p>
+
+  <section class="featured" aria-labelledby="feat-h">
+    <h2 id="feat-h">Онцлох зургууд</h2>
+    <ol id="featured"></ol>
+  </section>
+
+  <ul id="grid" class="grid"></ul>
+  <p id="empty" class="empty" hidden>Хайлтад тохирох зураг алга.</p>
+
+  <section class="add" aria-labelledby="add-h" hidden>
+    <h2 id="add-h">Зураг нэмэх</h2>
+    <form id="add-form" novalidate>
+      <div class="form__group">
+        <label class="form__label" for="title">Нэр</label>
+        <input class="form__input" id="title" name="title" type="text" aria-describedby="title-error">
+        <p class="form__error" id="title-error"></p>
+      </div>
+      <div class="form__group">
+        <label class="form__label" for="place-input">Газар</label>
+        <input class="form__input" id="place-input" name="place" type="text" aria-describedby="place-error">
+        <p class="form__error" id="place-error"></p>
+      </div>
+      <div class="form__group">
+        <label class="form__label" for="date">Огноо</label>
+        <input class="form__input" id="date" name="date" type="date" aria-describedby="date-error">
+        <p class="form__error" id="date-error"></p>
+      </div>
+      <button type="submit" class="btn">Нэмэх</button>
+      <p id="add-status" class="form__status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<!-- Лаб 9-ийн validator-ууд (validateName) -->
+<script src="../lab9/js/validators.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

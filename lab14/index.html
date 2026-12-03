@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Лаб 14: PHP backend-тэй зургийн цомог.">
+<title>Лаб 14 · PHP цомог</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap head">
+  <h1>Монголын байгаль</h1>
+  <p>Лаб 14: frontend нь <code>api/photos</code> руу хандана. Backend нь PHP.</p>
+  <p><a class="btn" href="submit.php">Зураг нэмэх</a></p>
+</header>
+
+<main class="wrap">
+  <form id="filters" class="controls" role="search">
+    <label class="ctl">Хайх
+      <input id="q" name="q" type="search" placeholder="Нэр, газар, шошго" autocomplete="off">
+    </label>
+    <label class="ctl">Газар
+      <select id="place" name="place"><option value="">Бүгд</option></select>
+    </label>
+    <label class="ctl">Эрэмбэ
+      <select id="sort" name="sort">
+        <option value="date">Шинэ нь эхэндээ</option>
+        <option value="likes">Их like-тай нь эхэндээ</option>
+        <option value="title">Нэрээр (А–Я)</option>
+      </select>
+    </label>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <ul id="grid" class="grid"></ul>
+
+  <nav id="pager" class="pager" aria-label="Хуудаслалт" hidden>
+    <button id="prev" type="button" class="btn btn--ghost">Өмнөх</button>
+    <span id="page-info"></span>
+    <button id="next" type="button" class="btn btn--ghost">Дараах</button>
+  </nav>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

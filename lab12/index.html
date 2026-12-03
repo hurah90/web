@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаб 12 · Сугалааны дугаар шалгах</title>
+<meta name="description" content="Лаб 12: олон сугалааны дугаарыг жишиг серверээр асинхроноор шалгах хуудас.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Сугалааны дугаар шалгах</h1>
+  <p class="lead">Лаб 12: асинхрон JavaScript. Дугааруудыг жишиг сервер (mockApi.js) рүү зэрэг илгээж шалгана. Сервер 150–900 мс-д хариулж, 10% тохиолдолд алдаа гаргана.</p>
+
+  <form id="check-form" class="form" novalidate>
+    <label for="numbers">Дугаарууд (6 оронтой, мөр, таслал эсвэл зайгаар тусгаарлана)</label>
+    <textarea id="numbers" rows="6" placeholder="123457&#10;555555&#10;240177"></textarea>
+    <div class="row">
+      <label for="limit">Нэгэн зэрэг</label>
+      <select id="limit">
+        <option value="1">1</option>
+        <option value="3" selected>3</option>
+        <option value="5">5</option>
+        <option value="10">10</option>
+      </select>
+      <button id="submit" type="submit" class="btn">Шалгах</button>
+      <button id="cancel" type="button" class="btn btn--ghost" disabled>Цуцлах</button>
+      <button id="sample" type="button" class="btn btn--ghost">Жишээ дугаар</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <ol id="results" class="results"></ol>
+
+  <section class="exp" aria-labelledby="exp-h">
+    <h2 id="exp-h">Хугацааны туршилт</h2>
+    <p>5 дугаар, сервер бүр 300 мс-д хариулна. Онол: ceil(5 / limit) × 300 мс.</p>
+    <button id="run-exp" type="button" class="btn">Хэмжих</button>
+    <table>
+      <thead><tr><th>Горим</th><th>Онол</th><th>Хэмжсэн</th><th>Зэрэг хүсэлт</th></tr></thead>
+      <tbody id="exp-body"></tbody>
+    </table>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

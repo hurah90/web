@@ -1,0 +1,3 @@
+# Apache / XAMPP: /api/... хүсэлтийг api.php руу
+RewriteEngine On
+RewriteRule ^api(/.*)?$ api.php [QSA,L]

@@ -1,0 +1,9 @@
+{
+  "name": "lab12-async",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "bench": "node tests/bench.js"
+  }
+}

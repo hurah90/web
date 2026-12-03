@@ -1,0 +1,49 @@
+:root {
+  --bg: #ffffff;
+  --surf: #f5f7f9;
+  --ink: #0f1b24;
+  --mute: #5a6a76;
+  --line: #e3e8ec;
+  --line2: #c9d3da;
+  --acc: #0b72b9;
+  --err: #c0392b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.head { padding-top: 48px; padding-bottom: 8px; }
+h1 { margin: 0 0 4px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.02em; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+.head p, .stats, .empty { color: var(--mute); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin: 24px 0 8px; }
+.ctl { display: grid; gap: 4px; font-size: 14px; color: var(--mute); }
+input, select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line2); border-radius: 10px; font: inherit; color: var(--ink); background: #fff; }
+input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px #e6f2fb; }
+
+.btn { min-height: 44px; padding: 0 20px; border: 1px solid var(--acc); border-radius: 999px; background: var(--acc); color: #fff; font: inherit; cursor: pointer; }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--line2); }
+
+.featured { margin: 16px 0 24px; padding: 16px 20px; border-radius: 14px; background: var(--surf); }
+.featured ol { margin: 0; padding-left: 20px; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+.card--featured { border-color: var(--acc); }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.card__body { padding: 12px 14px 14px; }
+.card h3 { margin: 0; font-size: 17px; }
+.card__meta, .card__tags { margin: 2px 0 0; font-size: 14px; color: var(--mute); }
+.badge { position: absolute; top: 10px; left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 13px; }
+.like { margin-top: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.like:hover { border-color: var(--acc); color: var(--acc); }
+
+.add { margin: 48px 0 64px; max-width: 480px; }
+.form__group { margin-bottom: 14px; }
+.form__label { display: block; margin-bottom: 4px; font-weight: 600; }
+.form__input { width: 100%; }
+.form__input.is-invalid { border-color: var(--err); }
+.form__error { margin: 4px 0 0; min-height: 0; font-size: 14px; color: var(--err); }
+.form__error:empty { display: none; }
+.form__status { color: var(--acc); }
