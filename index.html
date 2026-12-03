@@ -1,23 +1,121 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-  <meta charset="UTF-8">
-  <title>Labs</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вэб лабораторийн ажлууд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:light-dark(#ffffff,#0b1117);
+    --ink:light-dark(#0f1b24,#e8eef2);
+    --mute:light-dark(#5a6a76,#9aabb7);
+    --line:light-dark(#e3e8ec,#1f2c37);
+    --line2:light-dark(#c9d3da,#34444f);
+    --acc:light-dark(#0b72b9,#4db3ee);
+  }
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:clamp(48px,8vw,96px) max(5vw,20px)}
+  h1{margin:0 0 12px;font-size:clamp(32px,5vw,48px);font-weight:600;line-height:1.08;letter-spacing:-.03em}
+  header p{margin:0;color:var(--mute);font-size:17px}
+
+  ol{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--line)}
+  li{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+  .no{font-size:14px;color:var(--mute)}
+  h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .d{grid-column:2;margin:0;font-size:15px;color:var(--mute)}
+  .links{grid-column:3;grid-row:1 / span 2;align-self:center;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  .btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:15px;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
+  .btn:hover{border-color:var(--acc);color:var(--acc)}
+  .btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .bd .no{color:var(--acc)}
+
+  footer{margin-top:40px;font-size:14px;color:var(--mute)}
+
+  @media(max-width:560px){
+    li{grid-template-columns:4.5rem minmax(0,1fr)}
+    .links{grid-column:2;grid-row:auto;justify-content:flex-start;margin-top:12px}
+  }
+</style>
 </head>
 <body>
-  <h1>Labs</h1>
-  <a href="lab1/">Lab 1</a><br>
-  <a href="lab2/">Lab 2</a><br>
-  <a href="lab3/">Lab 3</a><br>
-  <a href="lab4/">Lab 4</a><br>
-  <a href="lab5/">Lab 5</a><br>
-  <a href="lab6/">Lab 6</a><br>
-  <a href="lab7/">Lab 7</a><br>
-  <a href="lab8/">Lab 8</a><br>
-  <a href="lab9/">Lab 9</a>
+<div class="wrap">
+  <header>
+    <h1>Вэб лабораторийн ажлууд</h1>
+    <p>Түмэнжаргалын Хурах-Эрдэнэ. HTML, CSS, Sass, Bootstrap, Tailwind, JavaScript.</p>
+  </header>
+
+  <ol>
+    <li>
+      <span class="no">Лаб 1</span>
+      <h2>CV хуудас</h2>
+      <p class="d">HTML-ээр бичсэн хувийн танилцуулга</p>
+      <div class="links"><a class="btn" href="lab1/index.html">Нээх</a></div>
+    </li>
+    <li>
+      <span class="no">Лаб 2</span>
+      <h2>Анкет</h2>
+      <p class="d">Бүртгэлийн форм</p>
+      <div class="links"><a class="btn" href="lab2/index.html">Нээх</a></div>
+    </li>
+    <li>
+      <span class="no">Лаб 3</span>
+      <h2>Анкет, тусдаа CSS</h2>
+      <p class="d">Формыг style.css файлаар загварчилсан</p>
+      <div class="links"><a class="btn" href="lab3/index.html">Нээх</a></div>
+    </li>
+    <li>
+      <span class="no">Лаб 4</span>
+      <h2>Аяллын сайтын макет</h2>
+      <p class="d">Монгол Аялал сайтын бүтэц</p>
+      <div class="links"><a class="btn" href="lab4/index.html">Нээх</a></div>
+    </li>
+    <li>
+      <span class="no">Лаб 5</span>
+      <h2>Аяллын вэб сайт</h2>
+      <p class="d">Монгол Аялал, wireframe-тэй</p>
+      <div class="links"><a class="btn" href="lab5/index.html">Нээх</a></div>
+    </li>
+    <li>
+      <span class="no">Лаб 6</span>
+      <h2>Аяллын сайт, медиа</h2>
+      <p class="d">Зураг, видео, хадмал, JavaScript</p>
+      <div class="links"><a class="btn" href="lab6/index.html">Нээх</a></div>
+    </li>
+    <li>
+      <span class="no">Лаб 7</span>
+      <h2>Sass / SCSS</h2>
+      <p class="d">Лаб 6-г SCSS-ээр дахин бичсэн</p>
+      <div class="links"><a class="btn" href="lab7/index.html">Нээх</a></div>
+    </li>
+    <li>
+      <span class="no">Лаб 8</span>
+      <h2>Фото цомог</h2>
+      <p class="d">Bootstrap ба Tailwind хувилбар</p>
+      <div class="links">
+        <a class="btn" href="lab8/bootstrap/index.html">Bootstrap</a>
+        <a class="btn" href="lab8/tailwind/index.html">Tailwind</a>
+      </div>
+    </li>
+    <li>
+      <span class="no">Лаб 9</span>
+      <h2>Санал хүсэлтийн форм</h2>
+      <p class="d">JavaScript-ийн баталгаажуулалт</p>
+      <div class="links"><a class="btn" href="lab9/feedback.html">Нээх</a></div>
+    </li>
+    <li class="bd">
+      <span class="no">Бие даалт</span>
+      <h2>Тунгалаг ус цэвэршүүлэгч</h2>
+      <p class="d">Бүтээгдэхүүн, сагс, хэмнэлтийн тооцоолуур, захиалгын форм</p>
+      <div class="links"><a class="btn" href="bd/tungalag/index.html">Нээх</a></div>
+    </li>
+  </ol>
+
+  <footer>B231940077</footer>
+</div>
 </body>
 </html>
-<!--
-https://hurah90.github.io/web/
-
-https://github.com/hurah90/web.git-->
