@@ -93,7 +93,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="prod-h">Загвараа сонгоорой</h2>
-        <p class="note">Үнэ, загвар нь сургалтын жишээ.</p>
+        <p class="note" id="apiNote" aria-live="polite">Бараа ачаалж байна…</p>
       </div>
       <div class="chips" id="chips" aria-label="Төрлөөр шүүх"></div>
       <div class="grid" id="grid"></div>
@@ -216,11 +216,12 @@
           <div class="full form-end">
             <button type="submit" class="btn btn-main">Захиалга бүртгэх</button>
             <p class="fine">Од тэмдэгтэй талбарыг заавал бөглөнө.</p>
+            <p class="err form-msg" id="formMsg" role="alert"></p>
           </div>
         </form>
         <div class="done" id="done" hidden tabindex="-1">
-          <h3>Захиалга бүртгэгдлээ</h3>
-          <p class="fine">Энэ бол жишээ сайт тул мэдээлэл хаана ч илгээгдээгүй. Бодит сайтад энэ үед сервер рүү илгээнэ.</p>
+          <h3 id="doneTitle">Захиалга бүртгэгдлээ</h3>
+          <p class="fine">Мастер тантай утсаар холбогдож суурилуулах цагаа тохирно.</p>
           <dl id="doneList"></dl>
           <button type="button" class="btn btn-soft" id="again">Шинэ захиалга</button>
         </div>

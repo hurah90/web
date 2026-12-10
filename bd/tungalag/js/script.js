@@ -56,8 +56,10 @@ pipe.addEventListener('keydown', e => {
 pick(0);
 
 /* ---------- Бүтээгдэхүүн ---------- */
+// Сервер ажиллахгүй үед (жишээ нь GitLab Pages дээр) харуулах нөөц өгөгдөл.
+// Backend асаалттай бол loadProducts() үүнийг SQL Server-ээс ирсэн өгөгдлөөр солино.
 const types = { sink:'Угаалтуурын доор', counter:'Ширээний', jug:'Шүүлтүүртэй сав', part:'Сэлбэг' };
-const products = [
+let products = [
   { id:'ro5', type:'sink', name:'Тунгалаг RO-5', price:890000, yearly:260000,
     desc:'Гэр бүлд зориулсан үндсэн загвар. Угаалтуурын доор суулгаж, тусдаа цоргоор ундны ус гаргана.',
     specs:['5 шат, урвуу осмос','Хоногт 190 литр','12 литрийн нөөц сав'] },
@@ -76,6 +78,12 @@ const products = [
 ];
 const byId = id => products.find(p => p.id === id);
 const yearlyCost = (p, liters) => p.perL ? Math.ceil(liters / p.perL) * p.cartP : p.yearly;
+
+/* ---------- Backend (bd/tungalag-server) ---------- */
+// Хуудсыг Express сервер (npm start → http://localhost:3000) өгвөл ижил хаяг руу,
+// Live Server (5500)-ээр нээсэн бол localhost:3000 руу хандана.
+const API = location.port === '3000' ? '' : 'http://localhost:3000';
+let apiOnline = false;
 
 const art = {
   sink: `<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse class="sh" cx="100" cy="138" rx="88" ry="7"/>${[18, 54, 90].map(x =>
@@ -107,15 +115,15 @@ const renderGrid = () => {
   const list = products.filter(p => filter === 'all' || p.type === filter);
   grid.innerHTML = list.length ? list.map(p => `
     <article class="prod">
-      <div class="art">${art[p.type]}</div>
+      <div class="art">${art[p.type] ?? art.part}</div>
       <div class="pb">
-        <p class="ptype">${types[p.type]}</p>
-        <h3>${p.name}</h3>
-        <p class="pdesc">${p.desc}</p>
-        <ul class="specs">${p.specs.map(s => `<li>${s}</li>`).join('')}</ul>
+        <p class="ptype">${esc(types[p.type] ?? '')}</p>
+        <h3>${esc(p.name)}</h3>
+        <p class="pdesc">${esc(p.desc)}</p>
+        <ul class="specs">${(p.specs ?? []).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
       </div>
       <div class="pf"><span class="price">${fmt(p.price)}</span>
-        <button type="button" class="btn btn-line btn-sm add" data-id="${p.id}">Сагсанд нэмэх</button></div>
+        <button type="button" class="btn btn-line btn-sm add" data-id="${esc(p.id)}">Сагсанд нэмэх</button></div>
     </article>`).join('') : '<p class="empty-grid">Энэ төрөлд бараа алга.</p>';
 };
 chips.addEventListener('click', e => {
@@ -140,11 +148,11 @@ const renderCart = () => {
   cartList.innerHTML = ids.length ? ids.map(id => {
     const p = byId(id);
     return `<li class="ci">
-      <span class="n">${p.name}</span><span class="p">${fmt(p.price * cart[id])}</span>
+      <span class="n">${esc(p.name)}</span><span class="p">${fmt(p.price * cart[id])}</span>
       <div class="qty">
-        <button type="button" data-id="${id}" data-q="-1" aria-label="${p.name}, нэгийг хасах">−</button>
+        <button type="button" data-id="${id}" data-q="-1" aria-label="${esc(p.name)}, нэгийг хасах">−</button>
         <span>${cart[id]}</span>
-        <button type="button" data-id="${id}" data-q="1" aria-label="${p.name}, нэгийг нэмэх">+</button>
+        <button type="button" data-id="${id}" data-q="1" aria-label="${esc(p.name)}, нэгийг нэмэх">+</button>
       </div>
       <button type="button" class="rm" data-rm="${id}">Устгах</button>
     </li>`;
@@ -203,14 +211,24 @@ $('#cartOrder').addEventListener('click', () => {
 });
 
 /* ---------- Хэмнэлтийн тооцоолуур ---------- */
-const devices = products.filter(p => p.type !== 'part');
-$('#cModel').innerHTML = devices.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+// Загвар сонгох хоёр select-ийг (тооцоолуур, захиалга) бараагаар дүүргэнэ
+const option = p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`;
+function fillModelSelects() {
+  const c = $('#cModel'), o = $('#oModel');
+  const keepC = c.value, keepO = o.value;
+  c.innerHTML = products.filter(p => p.type !== 'part').map(option).join('');
+  o.innerHTML = '<option value="">Сонгох</option>' + products.map(option).join('');
+  if (byId(keepC)) c.value = keepC;
+  if (byId(keepO)) o.value = keepO;
+}
+fillModelSelects();
 
 const calc = () => {
   const ppl = +$('#ppl').value;
   const lpp = Math.max(0, +$('#lpp').value || 0) + ($('#cook').checked ? 1.5 : 0);
   const p19 = Math.max(0, +$('#p19').value || 0);
   const m = byId($('#cModel').value);
+  if (!m) return;
   $('#pplOut').textContent = ppl + ' хүн';
 
   const liters = ppl * lpp * 365;
@@ -237,8 +255,6 @@ calcForm.addEventListener('submit', e => e.preventDefault());
 calc();
 
 /* ---------- Захиалгын форм ---------- */
-$('#oModel').innerHTML = '<option value="">Сонгох</option>' + products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-
 const pad = n => String(n).padStart(2, '0');
 const tm = new Date(); tm.setDate(tm.getDate() + 1);
 const minDate = `${tm.getFullYear()}-${pad(tm.getMonth() + 1)}-${pad(tm.getDate())}`;
@@ -262,29 +278,119 @@ Object.keys(rules).forEach(id => $('#' + id).addEventListener('blur', () => { if
 orderForm.addEventListener('input', e => { if (rules[e.target.id] && e.target.getAttribute('aria-invalid') === 'true') check(e.target.id); });
 orderForm.addEventListener('change', e => { if (rules[e.target.id] && e.target.getAttribute('aria-invalid') === 'true') check(e.target.id); });
 
-orderForm.addEventListener('submit', e => {
+const submitBtn = orderForm.querySelector('button[type="submit"]');
+const formMsg = $('#formMsg');
+// Серверийн алдааны түлхүүр → формын талбар
+const fieldOf = { name: 'oName', phone: 'oPhone', district: 'oDist', installDate: 'oDate' };
+
+orderForm.addEventListener('submit', async e => {
   e.preventDefault();
+  formMsg.textContent = '';
   const bad = Object.keys(rules).filter(id => !check(id));
   if (bad.length) { $('#' + bad[0]).focus(); return; }
-  const optText = id => { const s = $('#' + id); return s.options[s.selectedIndex].text; };
+
+  // Сагсан дахь бараа + сонгосон загвар (сагсанд байхгүй бол 1 ширхэгээр нэмнэ)
+  const items = cartIds().map(id => ({ id, qty: cart[id] }));
+  const model = $('#oModel').value;
+  if (!items.some(i => i.id === model)) items.push({ id: model, qty: 1 });
+
+  const payload = {
+    name: $('#oName').value.trim(),
+    phone: $('#oPhone').value,
+    district: $('#oDist').value,
+    installDate: $('#oDate').value,
+    note: $('#oNote').value.trim(),
+    items, // үнэ илгээхгүй: серверт өгөгдлийн сангаас авна
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Илгээж байна…';
+  try {
+    const res = await fetch(API + '/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 422 && data.errors) {
+      // Серверийн шалгалтын алдааг тухайн талбар дээр нь харуулна
+      let first = null;
+      for (const [key, msg] of Object.entries(data.errors)) {
+        const id = fieldOf[key];
+        if (id) {
+          $('#' + id).setAttribute('aria-invalid', 'true');
+          $('#e-' + id).textContent = msg;
+          first ??= id;
+        } else {
+          formMsg.textContent = msg;
+        }
+      }
+      if (first) $('#' + first).focus();
+      return;
+    }
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+    showDone(data, payload);
+    cart = {};
+    renderCart();
+  } catch (err) {
+    formMsg.textContent = err instanceof TypeError
+      ? 'Сервертэй холбогдож чадсангүй. Backend асаалттай эсэхийг шалгана уу (bd/tungalag-server дотор npm start).'
+      : `Захиалга бүртгэгдсэнгүй: ${err.message}`;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Захиалга бүртгэх';
+  }
+});
+
+function showDone(order, payload) {
+  const optText = id => { const s = $('#' + id); return s.options[s.selectedIndex]?.text ?? ''; };
+  $('#doneTitle').textContent = `Захиалга №${order.orderId} бүртгэгдлээ`;
   const rows = [
-    ['Нэр', $('#oName').value.trim()],
-    ['Утас', $('#oPhone').value.trim()],
+    ['Нэр', payload.name],
+    ['Утас', payload.phone],
     ['Дүүрэг', optText('oDist')],
-    ['Загвар', optText('oModel')],
-    ['Өдөр', $('#oDate').value || 'Мастер тантай тохирно'],
-    ['Тайлбар', $('#oNote').value.trim() || 'Байхгүй']
+    ['Бараа', order.items.map(i => `${i.name} × ${i.qty}`).join(', ')],
+    ['Нийт дүн', fmt(order.total)],
+    ['Өдөр', payload.installDate || 'Мастер тантай тохирно'],
+    ['Тайлбар', payload.note || 'Байхгүй'],
   ];
   $('#doneList').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
-  orderForm.hidden = true; done.hidden = false; done.focus();
-});
+  orderForm.hidden = true;
+  done.hidden = false;
+  done.focus();
+}
 $('#again').addEventListener('click', () => {
   orderForm.reset();
   $$('#orderForm [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
   $$('#orderForm .err').forEach(x => { x.textContent = ''; });
+  formMsg.textContent = '';
   done.hidden = true; orderForm.hidden = false; $('#oName').focus();
 });
 
+// Бараа SQL Server-ээс: амжилттай бол нөөц өгөгдлийг солиод дахин зурна
+async function loadProducts() {
+  try {
+    const res = await fetch(API + '/api/products');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) throw new Error('бараа алга');
+    products = data;
+    apiOnline = true;
+    fillModelSelects();
+    renderGrid();
+    renderCart();
+    calc();
+  } catch {
+    apiOnline = false;
+  }
+  $('#apiNote').textContent = apiOnline
+    ? 'Бараа, үнийг SQL Server-ээс ачааллаа.'
+    : 'Сервер холбогдоогүй тул жишээ өгөгдөл харуулж байна.';
+}
+
 $('#yr').textContent = new Date().getFullYear();
 renderCart();
+loadProducts();
 }
