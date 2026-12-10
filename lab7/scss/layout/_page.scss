@@ -1,0 +1,54 @@
+@use "../abstracts" as *;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "content"
+    "sidebar"
+    "footer";
+  gap: rem(16);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: rem(12);
+
+  @include respond(md) {
+    gap: rem(24);
+    padding: rem(24);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas:
+      "header header"
+      "content sidebar"
+      "footer footer";
+  }
+}
+
+.site-header { grid-area: header; }
+.content { grid-area: content; }
+.sidebar { grid-area: sidebar; }
+.site-footer { grid-area: footer; }
+
+.content h2 {
+  margin-bottom: rem(12);
+  font-size: rem(20);
+
+  @include respond(md) { font-size: rem(24); }
+}
+
+.sidebar {
+  @include stack(rem(16));
+
+  @include respond(md) {
+    flex-direction: row;
+    .widget { flex: 1; }
+  }
+
+  @include respond(lg) {
+    flex-direction: column;
+    .widget { flex: none; }
+  }
+}

@@ -1,0 +1,96 @@
+@use "../abstracts" as *;
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: rem(16);
+  background: color-of("teal");
+  color: color-of("white");
+  border-radius: radius-of("md");
+
+  &__brand h1 { font-size: rem(22); }
+  &__brand p {
+    font-size: rem(13);
+    opacity: 0.85;
+  }
+
+  &__toggle {
+    @include stack(5px);
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: rem(10);
+    background: with-alpha(color-of("white"), 0.15);
+    border: none;
+    border-radius: radius-of("sm");
+    cursor: pointer;
+
+    span {
+      display: block;
+      height: 2px;
+      background: color-of("white");
+    }
+  }
+
+  &__nav {
+    display: none;
+    width: 100%;
+    margin-top: rem(12);
+
+    &.open { display: block; }
+
+    ul {
+      @include stack(rem(4));
+    }
+
+    a {
+      display: block;
+      padding: rem(12) rem(16);
+      border-radius: radius-of("sm");
+    }
+
+    a:hover,
+    a.active { background: with-alpha(color-of("white"), 0.2); }
+  }
+
+  &__theme {
+    margin-left: auto;
+    margin-right: rem(12);
+    padding: rem(10) rem(14);
+    font: inherit;
+    font-size: rem(14);
+    color: color-of("white");
+    background: with-alpha(color-of("white"), 0.15);
+    border: none;
+    border-radius: radius-of("sm");
+    cursor: pointer;
+    transition: background-color var(--dur);
+
+    &:hover { background: with-alpha(color-of("white"), 0.3); }
+  }
+
+  @include respond(md) {
+    padding: rem(20) rem(28);
+
+    &__brand h1 { font-size: rem(26); }
+    &__toggle { display: none; }
+
+    &__nav,
+    &__nav.open {
+      display: block;
+      width: auto;
+      margin-top: 0;
+    }
+
+    &__nav ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: rem(8);
+    }
+
+    &__nav a { padding: rem(8) rem(16); }
+  }
+}

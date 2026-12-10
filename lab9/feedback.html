@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Санал хүсэлт — Зургийн цомог</title>
+  <link rel="stylesheet" href="css/validation.css">
+</head>
+<body>
+  <main class="feedback">
+    <h1 class="feedback__title">Санал хүсэлт</h1>
+    <p class="feedback__lead">Зургийн цомог порталын талаар санал, хүсэлтээ бидэнд илгээнэ үү.</p>
+
+    <!-- novalidate: browser-ийн өөрийн шалгалтыг унтрааж, JS-ээр шалгана -->
+    <form id="feedback-form" class="form" novalidate>
+      <div class="form__group">
+        <label class="form__label" for="name">Нэр</label>
+        <input class="form__input" type="text" id="name" name="name"
+               autocomplete="name" aria-describedby="name-error">
+        <p class="form__error" id="name-error" aria-live="polite"></p>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="email">И-мэйл</label>
+        <input class="form__input" type="email" id="email" name="email"
+               autocomplete="email" aria-describedby="email-error">
+        <p class="form__error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="password">Нууц үг</label>
+        <input class="form__input" type="password" id="password" name="password"
+               autocomplete="new-password" aria-describedby="password-hint password-error">
+        <p class="form__hint" id="password-hint">8+ тэмдэгт, үсэг ба тоо агуулсан, зайгүй.</p>
+        <p class="form__error" id="password-error" aria-live="polite"></p>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="message">Мессеж</label>
+        <textarea class="form__input form__input--textarea" id="message" name="message"
+                  rows="5" aria-describedby="message-counter message-error"></textarea>
+        <p class="form__hint form__counter" id="message-counter">0 / 500</p>
+        <p class="form__error" id="message-error" aria-live="polite"></p>
+      </div>
+
+      <button class="form__submit" type="submit">Илгээх</button>
+      <p class="form__success" id="form-success" role="status" hidden>
+        Баярлалаа! Таны санал хүсэлт амжилттай илгээгдлээ.
+      </p>
+    </form>
+  </main>
+
+  <!-- Дараалал чухал: validators.js → form.js -->
+  <script src="js/basics.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

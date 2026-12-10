@@ -1,0 +1,22 @@
+@use "sass:math";
+@use "sass:color";
+
+// px -> rem (base 16px)
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Дэвсгэр өнгөнд тааруулж гэрэлтэй/харанхуй текстийн өнгө сонгоно (YIQ)
+@function contrast($bg, $light: #fff, $dark: #111) {
+  $r: color.channel($bg, "red", $space: rgb);
+  $g: color.channel($bg, "green", $space: rgb);
+  $b: color.channel($bg, "blue", $space: rgb);
+  $yiq: math.div($r * 299 + $g * 587 + $b * 114, 1000);
+  @if $yiq >= 150 { @return $dark; }
+  @return $light;
+}
+
+// Өнгөний тунгалагийг тохируулна
+@function with-alpha($c, $a) {
+  @return color.change($c, $alpha: $a);
+}

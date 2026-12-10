@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+:root[data-theme="dark"] {
+  --bg: #{color-of("gray-900")};
+  --text: #{color-of("gray-200")};
+  --surface: #{color-of("gray-800")};
+  --muted: #{color-of("gray-400")};
+  --price: #{color-of("teal-light")};
+  --accent: #{color-of("teal-light")};
+  --accent-contrast: #{contrast(color-of("teal-light"), color-of("white"), color-of("ink"))};
+  --shadow: #{shadow-of("dark")};
+  color-scheme: dark;
+}

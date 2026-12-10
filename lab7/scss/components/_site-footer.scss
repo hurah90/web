@@ -1,0 +1,29 @@
+@use "../abstracts" as *;
+
+.site-footer {
+  @include stack(rem(12));
+  align-items: center;
+  text-align: center;
+  padding: rem(16);
+  background: color-of("gray-800");
+  color: color-of("gray-300");
+  border-radius: radius-of("md");
+  font-size: rem(14);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: rem(8) rem(20);
+  }
+
+  a:hover { color: color-of("white"); }
+
+  @include respond(md) {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: rem(20) rem(28);
+    font-size: rem(16);
+  }
+}

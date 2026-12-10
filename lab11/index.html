@@ -1,55 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="mn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Лаб 11: DOM ба Event. Tab, lightbox, like, аюулгүй хайлт бүхий зургийн цомог.">
-<title>Лаб 11 · DOM ба Event</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<a class="skip" href="#main">Үндсэн агуулга руу</a>
-<header class="wrap head">
-  <h1>Монголын байгаль</h1>
-  <p>Лаб 11: tab, lightbox, like, аюулгүй хайлт. Бүгдийг гараар удирдаж болно.</p>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Лаб 11: DOM ба Event. Tab, lightbox, like, аюулгүй хайлт бүхий зургийн цомог."
+    />
+    <title>Лаб 11 · DOM ба Event</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Үндсэн агуулга руу</a>
+    <header class="wrap head">
+      <h1>Монголын байгаль</h1>
+      <p>
+        Лаб 11: tab, lightbox, like, аюулгүй хайлт. Бүгдийг гараар удирдаж
+        болно.
+      </p>
+    </header>
 
-<main id="main" class="wrap">
-  <div class="search">
-    <label for="search">Хайх</label>
-    <input id="search" type="search" placeholder="Нэр эсвэл газар" autocomplete="off">
-  </div>
-  <p id="echo" class="echo" aria-live="polite"></p>
+    <main id="main" class="wrap">
+      <div class="search">
+        <label for="search">Хайх</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="Нэр эсвэл газар"
+          autocomplete="off"
+        />
+      </div>
+      <p id="echo" class="echo" aria-live="polite"></p>
 
-  <div id="tablist" class="tabs" role="tablist" aria-label="Ангилал"></div>
+      <div id="tablist" class="tabs" role="tablist" aria-label="Ангилал"></div>
 
-  <section id="panel" class="panel" role="tabpanel">
-    <ul id="grid" class="grid"></ul>
-    <p id="empty" class="empty" hidden>Тохирох зураг алга.</p>
-  </section>
+      <section id="panel" class="panel" role="tabpanel">
+        <ul id="grid" class="grid"></ul>
+        <p id="empty" class="empty" hidden>Тохирох зураг алга.</p>
+      </section>
 
-  <section class="help" aria-labelledby="help-h" hidden>
-    <h2 id="help-h">Гарын товчлол</h2>
-    <ul>
-      <li><kbd>Tab</kbd> элемент хооронд шилжих</li>
-      <li><kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> ангилал солих, lightbox дотор зураг солих</li>
-      <li><kbd>Enter</kbd> эсвэл <kbd>Space</kbd> зураг нээх, like дарах</li>
-      <li><kbd>Esc</kbd> lightbox хаах (фокус нээсэн зураг руу буцна)</li>
-    </ul>
-  </section>
-</main>
+      <section class="help" aria-labelledby="help-h" hidden>
+        <h2 id="help-h">Гарын товчлол</h2>
+        <ul>
+          <li><kbd>Tab</kbd> элемент хооронд шилжих</li>
+          <li>
+            <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> ангилал
+            солих, lightbox дотор зураг солих
+          </li>
+          <li>
+            <kbd>Enter</kbd> эсвэл <kbd>Space</kbd> зураг нээх, like дарах
+          </li>
+          <li><kbd>Esc</kbd> lightbox хаах (фокус нээсэн зураг руу буцна)</li>
+        </ul>
+      </section>
+    </main>
 
-<dialog id="lightbox" class="lb" aria-label="Зураг томоор">
-  <img class="lb__img" alt="" width="600" height="400">
-  <p class="lb__caption"></p>
-  <div class="lb__nav">
-    <button type="button" class="lb__prev" aria-label="Өмнөх зураг">←</button>
-    <button type="button" class="lb__close">Хаах</button>
-    <button type="button" class="lb__next" aria-label="Дараах зураг">→</button>
-  </div>
-</dialog>
+    <dialog id="lightbox" class="lb" aria-label="Зураг томоор">
+      <img class="lb__img" alt="" width="600" height="400" />
+      <p class="lb__caption"></p>
+      <div class="lb__nav">
+        <button type="button" class="lb__prev" aria-label="Өмнөх зураг">
+          ←
+        </button>
+        <button type="button" class="lb__close">Хаах</button>
+        <button type="button" class="lb__next" aria-label="Дараах зураг">
+          →
+        </button>
+      </div>
+    </dialog>
 
-<script type="module" src="js/main.js"></script>
-</body>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>

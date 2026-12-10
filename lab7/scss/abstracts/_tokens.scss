@@ -1,0 +1,87 @@
+@use "sass:map";
+@use "functions" as fn;
+
+$colors: (
+  "teal": #0f766e,
+  "teal-light": #5eead4,
+  "teal-pale": #ccfbf1,
+  "gray-100": #f3f4f6,
+  "gray-200": #e5e7eb,
+  "gray-300": #d1d5db,
+  "gray-400": #9ca3af,
+  "gray-600": #4b5563,
+  "gray-800": #1f2937,
+  "gray-900": #111827,
+  "ink": #0b1520,
+  "ring": #30205ab8,
+  "white": #fff,
+  "black": #000,
+);
+
+$radii: (
+  "sm": 8px,
+  "md": 12px,
+  "pill": 80px,
+  "round": 50%,
+);
+
+$breakpoints: (
+  "md": 768px,
+  "lg": 1024px,
+);
+
+$shadows: (
+  "soft": 0 2px 8px rgba(0, 0, 0, 0.08),
+  "md": 0 2px 8px rgba(0, 0, 0, 0.15),
+  "dark": 0 2px 8px rgba(0, 0, 0, 0.6),
+  "pop": 0 4px 16px rgba(0, 0, 0, 0.3),
+);
+
+$gradients: (
+  1: (#38bdf8, #0369a1),
+  2: (#fbbf24, #b45309),
+  3: (#a3e635, #4d7c0f),
+  4: (#34d399, #047857),
+  5: (#cbd5e1, #475569),
+  6: (#f472b6, #9d174d),
+);
+
+// @each-ээр utility класс үүсгэх өнгөнүүд
+$utility-colors: (
+  "brand": map.get($colors, "teal"),
+  "accent": map.get($colors, "teal-light"),
+  "dark": map.get($colors, "gray-800"),
+  "light": map.get($colors, "gray-100"),
+);
+
+@function color-of($name) {
+  @if not map.has-key($colors, $name) { @error "Unknown color: #{$name}"; }
+  @return map.get($colors, $name);
+}
+@function radius-of($name) {
+  @if not map.has-key($radii, $name) { @error "Unknown radius: #{$name}"; }
+  @return map.get($radii, $name);
+}
+@function shadow-of($name) {
+  @return map.get($shadows, $name);
+}
+
+// ---- CSS custom properties (light горим = хуучин өнгөнүүд) ----
+:root {
+  @each $name, $value in $colors { --color-#{$name}: #{$value}; }
+  @each $name, $value in $radii { --radius-#{$name}: #{$value}; }
+
+  --bg: #{color-of("gray-100")};
+  --text: #{color-of("gray-800")};
+  --surface: #{color-of("white")};
+  --muted: #{color-of("gray-600")};
+  --brand: #{color-of("teal")};
+  --price: #{color-of("teal")};
+  --accent: #{color-of("teal")};
+  --accent-contrast: #{fn.contrast(color-of("teal"), color-of("white"), color-of("ink"))};
+  --radius: #{radius-of("md")};
+  --dur: 300ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow: #{shadow-of("md")};
+  color-scheme: light;
+}

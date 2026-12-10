@@ -1,0 +1,92 @@
+@use "../abstracts" as *;
+
+.size-picker {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  @include stack(rem(8));
+  align-items: flex-end;
+
+  &__btn {
+    @include flex-center(column, 4px);
+    width: 44px;
+    height: 44px;
+    background: color-of("gray-800");
+    border: 2px solid color-of("ring");
+    border-radius: radius-of("pill");
+    cursor: pointer;
+
+    &:hover {
+      background: color-of("teal");
+      border-color: color-of("teal");
+    }
+
+    i {
+      display: block;
+      width: 5px;
+      height: 5px;
+      background: color-of("white");
+      border-radius: radius-of("round");
+    }
+  }
+
+  &__menu {
+    display: none;
+    min-width: 180px;
+    background: color-of("white");
+    border-radius: radius-of("sm");
+    box-shadow: shadow-of("pop");
+    overflow: hidden;
+
+    &.open { display: block; }
+
+    button {
+      width: 100%;
+      padding: rem(12) rem(16);
+      border: none;
+      background: none;
+      text-align: left;
+      font-size: rem(14);
+      cursor: pointer;
+
+      &:hover { background: color-of("gray-200"); }
+      &.on {
+        background: color-of("teal-pale");
+        font-weight: bold;
+      }
+    }
+
+    .size-picker__exit {
+      display: none;
+      border-top: 1px solid color-of("gray-200");
+    }
+
+    .previewing & .size-picker__exit { display: block; }
+  }
+}
+
+.stage {
+  display: none;
+
+  iframe {
+    width: 1280px;
+    max-width: 100%;
+    height: calc(100vh - 32px);
+    border: none;
+    background: color-of("white");
+    border-radius: radius-of("sm");
+  }
+}
+
+.previewing {
+  background: color-of("gray-800");
+  min-height: 100vh;
+
+  .page { display: none; }
+  .stage {
+    display: flex;
+    justify-content: center;
+    padding: rem(16);
+  }
+}

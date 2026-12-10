@@ -1,0 +1,19 @@
+@use "abstracts";
+
+@use "base/reset";
+@use "base/theme";
+
+@use "layout/page";
+
+@use "components/site-header";
+@use "components/card";
+@use "components/widget";
+@use "components/site-footer";
+@use "components/size-picker";
+@use "components/gallery";
+@use "components/flip";
+@use "components/lab6";
+
+@use "utilities/animations";
+@use "utilities/utilities";
+@use "utilities/reduced-motion"; // үргэлж хамгийн сүүлд

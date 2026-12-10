@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Даалгавар 3: dark: variant-ийг <html class="dark"> дээр ажилладаг болгоно */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Даалгавар 4: брэнд өнгө -> bg-brand, text-brand, border-brand, outline-brand ... */
+@theme {
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+}

@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+@each $name, $value in $utility-colors {
+  .u-text-#{$name} { color: $value; }
+  .u-bg-#{$name} {
+    background: $value;
+    color: contrast($value, color-of("white"), color-of("ink"));
+  }
+}
+
+@each $name, $value in $radii {
+  .u-rounded-#{$name} { border-radius: $value; }
+}

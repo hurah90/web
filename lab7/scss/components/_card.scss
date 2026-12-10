@@ -1,0 +1,55 @@
+@use "sass:list";
+@use "../abstracts" as *;
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: rem(16);
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(20);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  @include stack;
+  background: var(--surface);
+  border-radius: radius-of("md");
+  overflow: hidden;
+  box-shadow: shadow-of("soft");
+  transition: background-color var(--dur), transform var(--dur) var(--ease);
+
+  &:hover { transform: translateY(-4px); }
+
+  &__img {
+    height: 130px;
+
+    @each $n, $pair in $gradients {
+      &--#{$n} {
+        background: linear-gradient(135deg, list.nth($pair, 1), list.nth($pair, 2));
+      }
+    }
+  }
+
+  &__body {
+    @include stack(rem(8));
+    justify-content: space-between;
+    flex: 1;
+    padding: rem(16);
+
+    p {
+      font-size: rem(14);
+      color: var(--muted);
+    }
+  }
+
+  &__price {
+    font-weight: bold;
+    color: var(--price);
+  }
+}

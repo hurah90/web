@@ -1,0 +1,13 @@
+{
+  "name": "lab7-sass",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass": "sass --source-map scss/main.scss css/style.css",
+    "watch": "sass --watch scss/main.scss:css/style.css",
+    "build": "sass --style=compressed --no-source-map scss/main.scss css/style.min.css"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

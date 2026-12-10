@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .gallery-grid__thumb:hover,
+  .gallery-grid__thumb:focus-visible,
+  .card:hover { transform: none; }
+
+  // flip: эргүүлэхгүй, зөвхөн fade-ээр солино
+  .flip__inner { transform: none !important; }
+  .flip__face { backface-visibility: visible; }
+  .flip .flip__face--back { transform: none; opacity: 0; }
+  .flip:hover .flip__face--back,
+  .flip:focus-within .flip__face--back,
+  .flip.is-flipped .flip__face--back { opacity: 1; }
+}

@@ -1,0 +1,36 @@
+@use "../abstracts" as *;
+
+.lab6 {
+  margin-top: rem(32);
+
+  h2 { margin-bottom: rem(12); }
+  figure { margin: rem(20) 0; }
+  figcaption {
+    margin-top: rem(6);
+    font-size: rem(14);
+    color: var(--muted);
+  }
+
+  video,
+  & &__map {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    border: none;
+    border-radius: var(--radius);
+    background: color-of("black");
+  }
+
+  & &__map { aspect-ratio: 16 / 9; }
+}
+
+.icon-camera {
+  color: var(--accent);
+
+  &__lens {
+    transform-origin: 32px 35px;
+    transition: transform 600ms var(--ease);
+  }
+
+  &:hover .icon-camera__lens { transform: rotate(180deg) scale(1.15); }
+}

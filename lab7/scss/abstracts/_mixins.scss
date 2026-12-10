@@ -1,0 +1,23 @@
+@use "sass:map";
+@use "tokens";
+
+@mixin respond($bp) {
+  $w: map.get(tokens.$breakpoints, $bp);
+  @if not $w { @error "Unknown breakpoint: #{$bp}"; }
+  @media (min-width: $w) { @content; }
+}
+
+@mixin flex-center($direction: row, $gap: null) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: center;
+  align-items: center;
+  @if $gap { gap: $gap; }
+}
+
+// Босоо flex багана
+@mixin stack($gap: null) {
+  display: flex;
+  flex-direction: column;
+  @if $gap { gap: $gap; }
+}

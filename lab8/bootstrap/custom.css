@@ -1,0 +1,31 @@
+/* Даалгавар 4: брэнд өнгийг CSS variable-аар тодорхойлж, .btn-brand үүсгэнэ */
+:root {
+  --brand: #0f766e;
+  --brand-dark: #115e59;
+  --brand-rgb: 15, 118, 110;
+}
+
+/* Bootstrap-ийн .btn нь --bs-btn-* хувьсагчаар ажилладаг тул
+   зөвхөн хувьсагчдыг дарж бичихэд hover/active/focus бүгд дагана */
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+/* Зургийн харьцааг ижил (3:2) байлгана — өөр хэмжээтэй зураг тавихад card тэгш харагдана */
+.card-img-top {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+}

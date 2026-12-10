@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Фото цомог — Tailwind CSS v4-ээр бүтээсэн хувилбар (Лаб 8)">
+  <title>Фото цомог — Tailwind</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+
+  <!-- Хадгалсан theme-ийг хуудас зурагдахаас өмнө тавина (анивчихгүй) -->
+  <script>
+    document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+  </script>
+
+  <!-- Даалгавар 2: @tailwindcss/cli-аар build хийсэн файл -->
+  <link rel="stylesheet" href="dist/output.css">
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-10 border-b border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 py-3">
+      <a class="text-xl font-semibold" href="#">Фото цомог</a>
+      <button id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Цэс нээх"
+              class="rounded-md border border-slate-300 p-2 lg:hidden dark:border-slate-600">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div id="mainNav" class="hidden w-full pt-3 lg:flex lg:w-auto lg:flex-1 lg:items-center lg:pt-0 lg:pl-8">
+        <ul class="mb-3 flex flex-col gap-2 lg:mr-auto lg:mb-0 lg:flex-row lg:gap-6">
+          <li><a class="font-medium text-slate-900 dark:text-white" aria-current="page" href="#">Нүүр</a></li>
+          <li><a class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="#album">Цомог</a></li>
+          <li><a class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="#contact">Холбоо барих</a></li>
+        </ul>
+        <!-- Даалгавар 3: dark mode товч -->
+        <button id="themeToggle" type="button"
+                class="rounded-md border border-slate-400 px-3 py-1 text-sm text-slate-700 hover:bg-slate-200 dark:border-slate-500 dark:text-slate-200 dark:hover:bg-slate-700">Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="border-b border-slate-200 py-12 text-center dark:border-slate-700">
+    <div class="mx-auto max-w-6xl px-4">
+      <h1 class="text-4xl font-bold md:text-5xl">Монголын байгаль</h1>
+      <p class="mt-3 mb-6 text-xl text-slate-600 dark:text-slate-400">Аяллын үеэр авсан зургуудын цомог.</p>
+      <a href="#album" class="inline-block rounded-lg bg-brand px-5 py-3 text-lg font-medium text-white hover:bg-brand-dark">Цомог үзэх</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- CARD GRID: 1 / 2 / 3 багана -->
+    <section id="album" class="py-12">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="mb-6 text-3xl font-medium">Цомог</h2>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <img src="../img/photo-1.svg" class="aspect-3/2 w-full object-cover" alt="Хөвсгөл нуур" width="600" height="400">
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="mb-2 text-xl font-medium">Хөвсгөл нуур</h3>
+              <p class="mb-4 text-slate-600 dark:text-slate-400">Хөх сувд гэгддэг цэнгэг уст нуур.</p>
+              <a href="../img/photo-1.svg" class="mt-auto self-start rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-dark">Үзэх</a>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <img src="../img/photo-2.svg" class="aspect-3/2 w-full object-cover" alt="Говийн элсэн манхан" width="600" height="400">
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="mb-2 text-xl font-medium">Хонгорын элс</h3>
+              <p class="mb-4 text-slate-600 dark:text-slate-400">Өмнөговийн дуут элсэн манхан.</p>
+              <a href="../img/photo-2.svg" class="mt-auto self-start rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-dark">Үзэх</a>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <img src="../img/photo-3.svg" class="aspect-3/2 w-full object-cover" alt="Тэрэлжийн уулс" width="600" height="400">
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="mb-2 text-xl font-medium">Горхи-Тэрэлж</h3>
+              <p class="mb-4 text-slate-600 dark:text-slate-400">Хадан цохио, ногоон хөндий.</p>
+              <a href="../img/photo-3.svg" class="mt-auto self-start rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-dark">Үзэх</a>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <img src="../img/photo-4.svg" class="aspect-3/2 w-full object-cover" alt="Орхоны хүрхрээ" width="600" height="400" loading="lazy">
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="mb-2 text-xl font-medium">Орхоны хүрхрээ</h3>
+              <p class="mb-4 text-slate-600 dark:text-slate-400">Улаан цутгалангийн хүрхрээ.</p>
+              <a href="../img/photo-4.svg" class="mt-auto self-start rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-dark">Үзэх</a>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <img src="../img/photo-5.svg" class="aspect-3/2 w-full object-cover" alt="Алтай Таван Богд уул" width="600" height="400" loading="lazy">
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="mb-2 text-xl font-medium">Алтай Таван Богд</h3>
+              <p class="mb-4 text-slate-600 dark:text-slate-400">Мөнх цаст оргилууд.</p>
+              <a href="../img/photo-5.svg" class="mt-auto self-start rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-dark">Үзэх</a>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <img src="../img/photo-6.svg" class="aspect-3/2 w-full object-cover" alt="Тал нутгийн нар жаргалт" width="600" height="400" loading="lazy">
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="mb-2 text-xl font-medium">Талын нар жаргалт</h3>
+              <p class="mb-4 text-slate-600 dark:text-slate-400">Дорнодын уудам тал.</p>
+              <a href="../img/photo-6.svg" class="mt-auto self-start rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-dark">Үзэх</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM VALIDATION
+         form дээр data-submitted тавигдсаны дараа л :invalid/:valid өнгө, алдааны текст гарна
+         (Bootstrap-ийн .was-validated-тай ижил зарчим) -->
+    <section id="contact" class="border-t border-slate-200 bg-slate-100 py-12 dark:border-slate-700 dark:bg-slate-800">
+      <div class="mx-auto max-w-2xl px-4">
+        <h2 class="mb-6 text-3xl font-medium">Холбоо барих</h2>
+
+        <div id="formSuccess" role="alert"
+             class="mb-4 hidden rounded-md border border-green-300 bg-green-100 px-4 py-3 text-green-900 dark:border-green-800 dark:bg-green-950 dark:text-green-200">
+          Баярлалаа! Таны зурвасыг хүлээн авлаа.
+        </div>
+
+        <form id="contactForm" class="group" novalidate>
+          <div class="mb-4">
+            <label for="name" class="mb-2 block">Нэр</label>
+            <input type="text" id="name" name="name" required minlength="2" autocomplete="name"
+                   class="peer block w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-brand focus:outline-2 focus:outline-brand/40 group-data-submitted:valid:border-green-600 group-data-submitted:invalid:border-red-500 dark:border-slate-600 dark:bg-slate-900">
+            <p class="mt-1 hidden text-sm text-red-600 group-data-submitted:peer-invalid:block dark:text-red-400">Нэрээ оруулна уу (дор хаяж 2 тэмдэгт).</p>
+          </div>
+
+          <div class="mb-4">
+            <label for="email" class="mb-2 block">И-мэйл</label>
+            <input type="email" id="email" name="email" required autocomplete="email"
+                   class="peer block w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-brand focus:outline-2 focus:outline-brand/40 group-data-submitted:valid:border-green-600 group-data-submitted:invalid:border-red-500 dark:border-slate-600 dark:bg-slate-900">
+            <p class="mt-1 hidden text-sm text-red-600 group-data-submitted:peer-invalid:block dark:text-red-400">Зөв и-мэйл хаяг оруулна уу.</p>
+          </div>
+
+          <div class="mb-4">
+            <label for="topic" class="mb-2 block">Сэдэв</label>
+            <select id="topic" name="topic" required
+                    class="peer block w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-brand focus:outline-2 focus:outline-brand/40 group-data-submitted:valid:border-green-600 group-data-submitted:invalid:border-red-500 dark:border-slate-600 dark:bg-slate-900">
+              <option value="" selected disabled>Сонгоно уу…</option>
+              <option value="photo">Зураг захиалах</option>
+              <option value="collab">Хамтран ажиллах</option>
+              <option value="other">Бусад</option>
+            </select>
+            <p class="mt-1 hidden text-sm text-red-600 group-data-submitted:peer-invalid:block dark:text-red-400">Сэдвээ сонгоно уу.</p>
+          </div>
+
+          <div class="mb-4">
+            <label for="message" class="mb-2 block">Зурвас</label>
+            <textarea id="message" name="message" rows="4" required minlength="10"
+                      class="peer block w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-brand focus:outline-2 focus:outline-brand/40 group-data-submitted:valid:border-green-600 group-data-submitted:invalid:border-red-500 dark:border-slate-600 dark:bg-slate-900"></textarea>
+            <p class="mt-1 hidden text-sm text-red-600 group-data-submitted:peer-invalid:block dark:text-red-400">Зурвас дор хаяж 10 тэмдэгт байна.</p>
+          </div>
+
+          <div class="mb-4">
+            <input type="checkbox" id="agree" name="agree" required class="peer mr-1 size-4 accent-brand">
+            <label for="agree">Мэдээллээ илгээхийг зөвшөөрч байна</label>
+            <p class="mt-1 hidden text-sm text-red-600 group-data-submitted:peer-invalid:block dark:text-red-400">Зөвшөөрөх шаардлагатай.</p>
+          </div>
+
+          <button type="submit" class="rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark">Илгээх</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-slate-600 dark:border-slate-700 dark:text-slate-400">
+    <div class="mx-auto max-w-6xl px-4">© 2026 Фото цомог · Лаб 8 · Tailwind хувилбар</div>
+  </footer>
+
+  <script>
+    // Даалгавар 3: <html> дээр .dark class сэлгэх (@custom-variant dark)
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const label = () => { toggle.textContent = root.classList.contains('dark') ? 'Light' : 'Dark'; };
+    label();
+    toggle.addEventListener('click', () => {
+      const dark = root.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      label();
+    });
+
+    // Гар утасны цэс
+    const menuBtn = document.getElementById('menuToggle');
+    const menu = document.getElementById('mainNav');
+    menuBtn.addEventListener('click', () => {
+      const closed = menu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!closed));
+    });
+
+    // Form validation
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.dataset.submitted = '';
+        success.classList.add('hidden');
+        return;
+      }
+      success.classList.remove('hidden');
+      form.reset();
+      delete form.dataset.submitted;
+    });
+  </script>
+</body>
+</html>

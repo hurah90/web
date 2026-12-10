@@ -1,0 +1,19 @@
+@use "../abstracts" as *;
+
+.widget {
+  background: var(--surface);
+  padding: rem(16);
+  border-radius: radius-of("md");
+  box-shadow: shadow-of("soft");
+  transition: background-color var(--dur), transform var(--dur) var(--ease);
+
+  h3 {
+    margin-bottom: rem(12);
+    padding-bottom: rem(8);
+    border-bottom: 2px solid var(--brand);
+  }
+
+  li { padding: rem(6) 0; }
+
+  a:hover { color: var(--accent); }
+}

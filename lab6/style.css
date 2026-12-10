@@ -246,7 +246,7 @@ ul {
   display: block;
   width: 5px;
   height: 5px;
-  background: #fff;
+  background: #000000;
   border-radius: 50%;
 }
 
@@ -274,7 +274,7 @@ ul {
 }
 
 .size-menu button:hover {
-  background: #e5e7eb;
+  background: #000000;
 }
 
 .size-menu button.on {
