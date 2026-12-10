@@ -1,248 +1,376 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="mn">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лаб 7
-     - Аяллын вэб сайт</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <div class="page">
-
-    <header class="site-header">
-      <div class="site-header__brand">
-        <h1>Монгол Аялал</h1>
-        <p>Эх орноо танин мэдье</p>
-      </div>
-      <button class="site-header__theme" id="themeBtn" type="button" aria-pressed="false">Dark Mode</button>
-      <button class="site-header__toggle" id="navBtn" type="button" aria-label="Цэс">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-header__nav" id="mainNav">
-        <ul>
-          <li><a href="#" class="active">Нүүр</a></li>
-          <li><a href="#">Чиглэл</a></li>
-          <li><a href="#">Үнэ</a></li>
-          <li><a href="#">Тухай</a></li>
-          <li><a href="#">Холбоо барих</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <main class="content">
-      <h2>Түгээмэл чиглэлүүд</h2>
-      <section class="card-grid">
-        <article class="card">
-          <div class="card__img card__img--1"></div>
-          <div class="card__body">
-            <h3>Хөвсгөл нуур</h3>
-            <p>Монголын хөх сувд. Байгалийн үзэсгэлэнт газар, 5 хоногийн аялал.</p>
-            <span class="card__price">449,000₮</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card__img card__img--2"></div>
-          <div class="card__body">
-            <h3>Говийн аялал</h3>
-            <p>Хонгорын элс, Баянзаг, Цагаан суврага. 7 хоногийн аялал.</p>
-            <span class="card__price">620,000₮</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card__img card__img--3"></div>
-          <div class="card__body">
-            <h3>Хархорум</h3>
-            <p>Эрдэнэ Зуу хийд, Орхоны хөндий. 3 хоногийн аялал.</p>
-            <span class="card__price">280,000₮</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card__img card__img--4"></div>
-          <div class="card__body">
-            <h3>Тэрэлж</h3>
-            <p>Улаанбаатараас ойрхон амралт, морин аялал. 2 хоног.</p>
-            <span class="card__price">150,000₮</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card__img card__img--5"></div>
-          <div class="card__body">
-            <h3>Алтай Таван Богд</h3>
-            <p>Мөнх цаст уулс, бүргэдчдийн соёл. 8 хоногийн аялал.</p>
-            <span class="card__price">890,000₮</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card__img card__img--6"></div>
-          <div class="card__body">
-            <h3>Дорнод Монгол</h3>
-            <p>Хэрлэн голын сав, тал хээр. 5 хоногийн аялал.</p>
-            <span class="card__price">520,000₮</span>
-          </div>
-        </article>
-      </section>
-
-      <!-- ===== Лаб 6 ===== -->
-      <section class="lab6" id="gallery" aria-labelledby="h-gallery">
-        <h2 id="h-gallery">Зургийн цомог</h2>
-        <ul class="gallery-grid">
-          <li style="--i:0"><a class="gallery-grid__thumb" href="img/photo1.jpg"><img src="img/photo1.jpg" alt="Хөвсгөл нуурын эрэг" loading="lazy"><span class="gallery-grid__cap">Хөвсгөл</span></a></li>
-          <li style="--i:1"><a class="gallery-grid__thumb" href="img/photo2.jpg"><img src="img/photo2.jpg" alt="Говийн элсэн манхан" loading="lazy"><span class="gallery-grid__cap">Говь</span></a></li>
-          <li style="--i:2"><a class="gallery-grid__thumb" href="img/photo3.jpg"><img src="img/photo3.jpg" alt="Эрдэнэ Зуу хийд" loading="lazy"><span class="gallery-grid__cap">Хархорум</span></a></li>
-          <li style="--i:3"><a class="gallery-grid__thumb" href="img/photo4.jpg"><img src="img/photo4.jpg" alt="Тэрэлжийн ууланд морин аялал" loading="lazy"><span class="gallery-grid__cap">Тэрэлж</span></a></li>
-          <li style="--i:4"><a class="gallery-grid__thumb" href="img/photo5.jpg"><img src="img/photo5.jpg" alt="Алтайн мөнх цаст уул" loading="lazy"><span class="gallery-grid__cap">Алтай</span></a></li>
-          <li style="--i:5"><a class="gallery-grid__thumb" href="img/photo6.jpg"><img src="img/photo6.jpg" alt="Дорнодын тал хээр" loading="lazy"><span class="gallery-grid__cap">Дорнод</span></a></li>
-        </ul>
-      </section>
-
-      <section class="lab6" id="flip" aria-labelledby="h-flip">
-        <h2 id="h-flip">3D flip карт</h2>
-        <div class="flip-grid">
-          <article class="flip" style="--i:0">
-            <div class="flip__inner">
-              <div class="flip__face flip__face--front"><img src="img/photo1.jpg" alt="Хөвсгөл нуур"></div>
-              <div class="flip__face flip__face--back" aria-hidden="true"><h3>Хөвсгөл нуур</h3><p>5 хоног · 449,000₮</p></div>
-            </div>
-            <button class="flip__btn" type="button" aria-pressed="false">Эргүүлэх</button>
-          </article>
-          <article class="flip" style="--i:1">
-            <div class="flip__inner">
-              <div class="flip__face flip__face--front"><img src="img/photo2.jpg" alt="Говийн аялал"></div>
-              <div class="flip__face flip__face--back" aria-hidden="true"><h3>Говийн аялал</h3><p>7 хоног · 620,000₮</p></div>
-            </div>
-            <button class="flip__btn" type="button" aria-pressed="false">Эргүүлэх</button>
-          </article>
-          <article class="flip" style="--i:2">
-            <div class="flip__inner">
-              <div class="flip__face flip__face--front"><img src="img/photo3.jpg" alt="Хархорум"></div>
-              <div class="flip__face flip__face--back" aria-hidden="true"><h3>Хархорум</h3><p>3 хоног · 280,000₮</p></div>
-            </div>
-            <button class="flip__btn" type="button" aria-pressed="false">Эргүүлэх</button>
-          </article>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лаб 7 - Аяллын вэб сайт</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="site-header__brand">
+          <h1>Монгол Аялал</h1>
+          <p>Эх орноо танин мэдье</p>
         </div>
-      </section>
+        <button
+          class="site-header__theme"
+          id="themeBtn"
+          type="button"
+          aria-pressed="false"
+        >
+          Dark Mode
+        </button>
+        <button
+          class="site-header__toggle"
+          id="navBtn"
+          type="button"
+          aria-label="Цэс"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-header__nav" id="mainNav">
+          <ul>
+            <li><a href="#" class="active">Нүүр</a></li>
+            <li><a href="#">Чиглэл</a></li>
+            <li><a href="#">Үнэ</a></li>
+            <li><a href="#">Тухай</a></li>
+            <li><a href="#">Холбоо барих</a></li>
+          </ul>
+        </nav>
+      </header>
 
-      <section class="lab6" id="media" aria-labelledby="h-media">
-        <h2 id="h-media">Мультимедиа</h2>
+      <main class="content">
+        <h2>Түгээмэл чиглэлүүд</h2>
+        <section class="card-grid">
+          <article class="card">
+            <div class="card__img card__img--1"></div>
+            <div class="card__body">
+              <h3>Хөвсгөл нуур</h3>
+              <p>
+                Монголын хөх сувд. Байгалийн үзэсгэлэнт газар, 5 хоногийн аялал.
+              </p>
+              <span class="card__price">449,000₮</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__img card__img--2"></div>
+            <div class="card__body">
+              <h3>Говийн аялал</h3>
+              <p>Хонгорын элс, Баянзаг, Цагаан суврага. 7 хоногийн аялал.</p>
+              <span class="card__price">620,000₮</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__img card__img--3"></div>
+            <div class="card__body">
+              <h3>Хархорум</h3>
+              <p>Эрдэнэ Зуу хийд, Орхоны хөндий. 3 хоногийн аялал.</p>
+              <span class="card__price">280,000₮</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__img card__img--4"></div>
+            <div class="card__body">
+              <h3>Тэрэлж</h3>
+              <p>Улаанбаатараас ойрхон амралт, морин аялал. 2 хоног.</p>
+              <span class="card__price">150,000₮</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__img card__img--5"></div>
+            <div class="card__body">
+              <h3>Алтай Таван Богд</h3>
+              <p>Мөнх цаст уулс, бүргэдчдийн соёл. 8 хоногийн аялал.</p>
+              <span class="card__price">890,000₮</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__img card__img--6"></div>
+            <div class="card__body">
+              <h3>Дорнод Монгол</h3>
+              <p>Хэрлэн голын сав, тал хээр. 5 хоногийн аялал.</p>
+              <span class="card__price">520,000₮</span>
+            </div>
+          </article>
+        </section>
 
-        <figure>
-          <video controls preload="metadata" poster="img/photo1.jpg">
-            <source src="video/clip.webm" type="video/webm">
-            <source src="video/clip.mp4" type="video/mp4">
-            <track kind="subtitles" src="video/clip.mn.vtt" srclang="mn" label="Монгол" default>
-            <p>Хөтөч video дэмжихгүй байна. <a href="video/clip.mp4">Татах</a></p>
-          </video>
-        </figure>
+        <!-- ===== Лаб 6 ===== -->
+        <section class="lab6" id="gallery" aria-labelledby="h-gallery">
+          <h2 id="h-gallery">Зургийн цомог</h2>
+          <ul class="gallery-grid">
+            <li style="--i: 0">
+              <a class="gallery-grid__thumb" href="img/photo1.jpg"
+                ><img
+                  src="img/photo1.jpg"
+                  alt="Хөвсгөл нуурын эрэг"
+                  loading="lazy"
+                /><span class="gallery-grid__cap">Хөвсгөл</span></a
+              >
+            </li>
+            <li style="--i: 1">
+              <a class="gallery-grid__thumb" href="img/photo2.jpg"
+                ><img
+                  src="img/photo2.jpg"
+                  alt="Говийн элсэн манхан"
+                  loading="lazy"
+                /><span class="gallery-grid__cap">Говь</span></a
+              >
+            </li>
+            <li style="--i: 2">
+              <a class="gallery-grid__thumb" href="img/photo3.jpg"
+                ><img
+                  src="img/photo3.jpg"
+                  alt="Эрдэнэ Зуу хийд"
+                  loading="lazy"
+                /><span class="gallery-grid__cap">Хархорум</span></a
+              >
+            </li>
+            <li style="--i: 3">
+              <a class="gallery-grid__thumb" href="img/photo4.jpg"
+                ><img
+                  src="img/photo4.jpg"
+                  alt="Тэрэлжийн ууланд морин аялал"
+                  loading="lazy"
+                /><span class="gallery-grid__cap">Тэрэлж</span></a
+              >
+            </li>
+            <li style="--i: 4">
+              <a class="gallery-grid__thumb" href="img/photo5.jpg"
+                ><img
+                  src="img/photo5.jpg"
+                  alt="Алтайн мөнх цаст уул"
+                  loading="lazy"
+                /><span class="gallery-grid__cap">Алтай</span></a
+              >
+            </li>
+            <li style="--i: 5">
+              <a class="gallery-grid__thumb" href="img/photo6.jpg"
+                ><img
+                  src="img/photo6.jpg"
+                  alt="Дорнодын тал хээр"
+                  loading="lazy"
+                /><span class="gallery-grid__cap">Дорнод</span></a
+              >
+            </li>
+          </ul>
+        </section>
 
-        <figure>
-          <iframe class="lab6__map" title="Улаанбаатарын газрын зураг"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=106.8%2C47.85%2C107.05%2C47.97&amp;layer=mapnik"
-            loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
-          <figcaption>Аялал эхлэх байршил.</figcaption>
-        </figure>
+        <section class="lab6" id="flip" aria-labelledby="h-flip">
+          <h2 id="h-flip">3D flip карт</h2>
+          <div class="flip-grid">
+            <article class="flip" style="--i: 0">
+              <div class="flip__inner">
+                <div class="flip__face flip__face--front">
+                  <img src="img/photo1.jpg" alt="Хөвсгөл нуур" />
+                </div>
+                <div class="flip__face flip__face--back" aria-hidden="true">
+                  <h3>Хөвсгөл нуур</h3>
+                  <p>5 хоног · 449,000₮</p>
+                </div>
+              </div>
+              <button class="flip__btn" type="button" aria-pressed="false">
+                Эргүүлэх
+              </button>
+            </article>
+            <article class="flip" style="--i: 1">
+              <div class="flip__inner">
+                <div class="flip__face flip__face--front">
+                  <img src="img/photo2.jpg" alt="Говийн аялал" />
+                </div>
+                <div class="flip__face flip__face--back" aria-hidden="true">
+                  <h3>Говийн аялал</h3>
+                  <p>7 хоног · 620,000₮</p>
+                </div>
+              </div>
+              <button class="flip__btn" type="button" aria-pressed="false">
+                Эргүүлэх
+              </button>
+            </article>
+            <article class="flip" style="--i: 2">
+              <div class="flip__inner">
+                <div class="flip__face flip__face--front">
+                  <img src="img/photo3.jpg" alt="Хархорум" />
+                </div>
+                <div class="flip__face flip__face--back" aria-hidden="true">
+                  <h3>Хархорум</h3>
+                  <p>3 хоног · 280,000₮</p>
+                </div>
+              </div>
+              <button class="flip__btn" type="button" aria-pressed="false">
+                Эргүүлэх
+              </button>
+            </article>
+          </div>
+        </section>
 
-        <figure>
-          <svg class="icon-camera" viewBox="0 0 64 64" role="img" aria-labelledby="svg-t svg-d" width="100" height="80">
-            <title id="svg-t">Камерын дүрс</title>
-            <desc id="svg-d">Дугуй линзтэй фотоаппарат</desc>
-            <rect x="6" y="20" width="62" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>
-            <path d="M22 18l4-7h12l4 7" fill="none" stroke="currentColor" stroke-width="3"/>
-            <circle class="icon-camera__lens" cx="32" cy="38" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
-          </svg>
-          <figcaption>↑ Inline мөн тэ ↑</figcaption>
-        </figure>
-      </section>  
-      
-    </main>
+        <section class="lab6" id="media" aria-labelledby="h-media">
+          <h2 id="h-media">Мультимедиа</h2>
 
-    <aside class="sidebar">
-      <section class="widget">
-        <h3>Шинэ мэдээ</h3>
+          <figure>
+            <video controls preload="metadata" poster="img/photo1.jpg">
+              <source src="video/clip.webm" type="video/webm" />
+              <source src="video/clip.mp4" type="video/mp4" />
+              <track
+                kind="subtitles"
+                src="video/clip.mn.vtt"
+                srclang="mn"
+                label="Монгол"
+                default
+              />
+              <p>
+                Хөтөч video дэмжихгүй байна. <a href="video/clip.mp4">Татах</a>
+              </p>
+            </video>
+          </figure>
+
+          <figure>
+            <iframe
+              class="lab6__map"
+              title="Улаанбаатарын газрын зураг"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=106.8%2C47.85%2C107.05%2C47.97&amp;layer=mapnik"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+              referrerpolicy="no-referrer"
+            ></iframe>
+            <figcaption>Аялал эхлэх байршил.</figcaption>
+          </figure>
+
+          <figure>
+            <svg
+              class="icon-camera"
+              viewBox="0 0 64 64"
+              role="img"
+              aria-labelledby="svg-t svg-d"
+              width="100"
+              height="80"
+            >
+              <title id="svg-t">Камерын дүрс</title>
+              <desc id="svg-d">Дугуй линзтэй фотоаппарат</desc>
+              <rect
+                x="6"
+                y="20"
+                width="62"
+                height="34"
+                rx="6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <path
+                d="M22 18l4-7h12l4 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+              <circle
+                class="icon-camera__lens"
+                cx="32"
+                cy="38"
+                r="9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+            </svg>
+            <figcaption>↑ Inline мөн тэ ↑</figcaption>
+          </figure>
+        </section>
+      </main>
+
+      <aside class="sidebar">
+        <section class="widget">
+          <h3>Шинэ мэдээ</h3>
+          <ul>
+            <li><a href="#">Зуны аяллын хямдрал эхэллээ</a></li>
+            <li><a href="#">Шинэ чиглэл нэмэгдлээ</a></li>
+            <li><a href="#">Аяллын зөвлөмж</a></li>
+          </ul>
+        </section>
+        <section class="widget">
+          <h3>Холбоо барих</h3>
+          <p>Утас: 7700-0000</p>
+          <p>И-мэйл: info@mongoltravel.mn</p>
+        </section>
+      </aside>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Монгол Аялал. Бүх эрх хуулиар хамгаалагдсан.</p>
         <ul>
-          <li><a href="#">Зуны аяллын хямдрал эхэллээ</a></li>
-          <li><a href="#">Шинэ чиглэл нэмэгдлээ</a></li>
-          <li><a href="#">Аяллын зөвлөмж</a></li>
+          <li><a href="#">Нууцлал</a></li>
+          <li><a href="#">Нөхцөл</a></li>
+          <li><a href="#">Тусламж</a></li>
         </ul>
-      </section>
-      <section class="widget">
-        <h3>Холбоо барих</h3>
-        <p>Утас: 7700-0000</p>
-        <p>И-мэйл: info@mongoltravel.mn</p>
-      </section>
-    </aside>
+      </footer>
+    </div>
 
-    <footer class="site-footer">
-      <p>&copy; 2026 Монгол Аялал. Бүх эрх хуулиар хамгаалагдсан.</p>
-      <ul>
-        <li><a href="#">Нууцлал</a></li>
-        <li><a href="#">Нөхцөл</a></li>
-        <li><a href="#">Тусламж</a></li>
+    <div class="size-picker" id="sizeBox">
+      <ul class="size-picker__menu" id="sizeMenu">
+        <li><button data-w="375">Mobile</button></li>
+        <li><button data-w="768">Tablet</button></li>
+        <li><button data-w="1280">Desktop</button></li>
       </ul>
-    </footer>
+      <button
+        class="size-picker__btn"
+        id="sizeBtn"
+        type="button"
+        aria-label="Options"
+      >
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+    <div class="stage"><iframe id="preview" title="preview"></iframe></div>
 
-  </div>
+    <script>
+      var navBtn = document.getElementById("navBtn");
+      var mainNav = document.getElementById("mainNav");
 
-  <div class="size-picker" id="sizeBox">
-    <ul class="size-picker__menu" id="sizeMenu">
-      <li><button data-w="375">Mobile</button></li>
-      <li><button data-w="768">Tablet</button></li>
-      <li><button data-w="1280">Desktop</button></li>
-    </ul>
-    <button class="size-picker__btn" id="sizeBtn" type="button" aria-label="Options"><i></i><i></i><i></i></button>
-  </div>
-  <div class="stage"><iframe id="preview" title="preview"></iframe></div>
-
-  <script>
-    var navBtn = document.getElementById('navBtn');
-    var mainNav = document.getElementById('mainNav');
-
-    navBtn.onclick = function () {
-      mainNav.classList.toggle('open');
-    };
-
-    var sizeBox = document.getElementById('sizeBox');
-
-    if (window.self !== window.top) {
-      sizeBox.remove();
-    } else {
-      var sizeBtn = document.getElementById('sizeBtn');
-      var sizeMenu = document.getElementById('sizeMenu');
-      var preview = document.getElementById('preview');
-      var options = sizeMenu.querySelectorAll('button');
-
-      sizeBtn.onclick = function (e) {
-        e.stopPropagation();
-        sizeMenu.classList.toggle('open');
+      navBtn.onclick = function () {
+        mainNav.classList.toggle("open");
       };
 
-      document.onclick = function () {
-        sizeMenu.classList.remove('open');
-      };
+      var sizeBox = document.getElementById("sizeBox");
 
-      for (var i = 0; i < options.length; i++) {
-        options[i].onclick = function () {
-          var w = Number(this.dataset.w);
+      if (window.self !== window.top) {
+        sizeBox.remove();
+      } else {
+        var sizeBtn = document.getElementById("sizeBtn");
+        var sizeMenu = document.getElementById("sizeMenu");
+        var preview = document.getElementById("preview");
+        var options = sizeMenu.querySelectorAll("button");
 
-          for (var j = 0; j < options.length; j++) {
-            options[j].classList.remove('on');
-          }
-
-          if (w === 0) {
-            document.body.classList.remove('previewing');
-          } else {
-            if (!preview.getAttribute('src')) {
-              preview.src = location.href.split('#')[0];
-            }
-            preview.style.width = w + 'px';
-            document.body.classList.add('previewing');
-            this.classList.add('on');
-          }
-          sizeMenu.classList.remove('open');
+        sizeBtn.onclick = function (e) {
+          e.stopPropagation();
+          sizeMenu.classList.toggle("open");
         };
+
+        document.onclick = function () {
+          sizeMenu.classList.remove("open");
+        };
+
+        for (var i = 0; i < options.length; i++) {
+          options[i].onclick = function () {
+            var w = Number(this.dataset.w);
+
+            for (var j = 0; j < options.length; j++) {
+              options[j].classList.remove("on");
+            }
+
+            if (w === 0) {
+              document.body.classList.remove("previewing");
+            } else {
+              if (!preview.getAttribute("src")) {
+                preview.src = location.href.split("#")[0];
+              }
+              preview.style.width = w + "px";
+              document.body.classList.add("previewing");
+              this.classList.add("on");
+            }
+            sizeMenu.classList.remove("open");
+          };
+        }
       }
-    }
-  </script>
-  <script src="script.js"></script>
-</body>
+    </script>
+    <script src="script.js"></script>
+  </body>
 </html>
