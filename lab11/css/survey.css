@@ -1,0 +1,42 @@
+/* Санал асуулгын хуудас (style.css-ийн өнгө, хувьсагчийг ашиглана) */
+.head, .survey-wrap { max-width: 760px; }
+.survey-wrap { padding-bottom: 64px; }
+.head a { color: var(--acc); }
+
+.q { margin: 0 0 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; }
+.q legend, .q__label { padding: 0 4px; font-weight: 600; }
+.q__label { display: block; margin-bottom: 8px; padding: 0; }
+.q--invalid { border-color: var(--like); }
+.req { color: var(--like); }
+
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; }
+.opts--row, .rating { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; cursor: pointer; }
+.opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--acc); }
+.opt:has(input:checked) { border-color: var(--acc); background: #e6f2fb; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--acc); outline-offset: 2px; }
+.rating .opt { min-width: 64px; justify-content: center; font-weight: 600; }
+
+textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 10px; font: inherit; resize: vertical; }
+.hint { margin: 6px 0 0; font-size: 14px; color: var(--mute); }
+.err { margin: 8px 0 0; font-size: 14px; color: var(--like); }
+.err:empty { display: none; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn { min-height: 44px; padding: 0 22px; border: 1px solid var(--acc); border-radius: 999px; background: var(--acc); color: #fff; font: inherit; cursor: pointer; }
+.btn--ghost { background: #fff; color: var(--ink); border-color: var(--line2); }
+
+.results:focus { outline: none; }
+.thanks { padding: 10px 14px; border-radius: 10px; background: #e8f4ec; }
+.summary { font-size: 18px; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin: 16px 0 8px; }
+.res-grid h3 { margin: 0 0 8px; font-size: 16px; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) 80px 2em; align-items: center; gap: 8px; font-size: 14px; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--acc); }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+.comments { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.comments li { padding: 12px 14px; border-radius: 10px; background: var(--surf); }
+.comments p { margin: 0 0 4px; overflow-wrap: anywhere; }
+.comments small { color: var(--mute); }

@@ -111,6 +111,20 @@ let filter = 'all';
 chips.innerHTML = [['all', 'Бүгд'], ...Object.entries(types)].map(([k, v]) =>
   `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === filter}">${v}</button>`).join('');
 
+// Харьцуулах хүснэгт (төхөөрөмжүүд). Өгөгдөл API-аас ирж болох тул esc() хийнэ.
+function renderCompare() {
+  const body = document.getElementById('compare');
+  if (!body) return;
+  body.innerHTML = products.filter(p => p.type !== 'part').map(p => `
+    <tr>
+      <th scope="row">${esc(p.name)}</th>
+      <td>${esc(types[p.type] ?? '')}</td>
+      <td>${(p.specs ?? []).map(esc).join(', ')}</td>
+      <td class="num">${fmt(p.price)}</td>
+      <td class="num">${p.perL ? `${fmt(p.cartP)} / ${num(p.perL)} л тутам` : `${fmt(p.yearly ?? 0)} / жил`}</td>
+    </tr>`).join('');
+}
+
 const renderGrid = () => {
   const list = products.filter(p => filter === 'all' || p.type === filter);
   grid.innerHTML = list.length ? list.map(p => `
@@ -125,6 +139,7 @@ const renderGrid = () => {
       <div class="pf"><span class="price">${fmt(p.price)}</span>
         <button type="button" class="btn btn-line btn-sm add" data-id="${esc(p.id)}">Сагсанд нэмэх</button></div>
     </article>`).join('') : '<p class="empty-grid">Энэ төрөлд бараа алга.</p>';
+  renderCompare();
 };
 chips.addEventListener('click', e => {
   const c = e.target.closest('.chip'); if (!c) return;

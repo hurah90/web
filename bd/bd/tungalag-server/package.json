@@ -1,0 +1,26 @@
+{
+  "name": "tungalag-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Тунгалаг ус цэвэршүүлэгчийн сайтын backend (Express + SQL Server)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "node scripts/db-setup.js",
+    "db:check": "node scripts/db-setup.js --check",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mssql": "^12.0.0"
+  },
+  "optionalDependencies": {
+    "msnodesqlv8": "^6.0.0"
+  }
+}

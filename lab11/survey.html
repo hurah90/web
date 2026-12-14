@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Монголын байгалийн зургийн цомгийн талаарх санал асуулга."
+    />
+    <title>Санал асуулга · Монголын байгаль</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/survey.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Үндсэн агуулга руу</a>
+    <header class="wrap head">
+      <p><a href="index.html">Цомог руу буцах</a></p>
+      <h1>Санал асуулга</h1>
+      <p>
+        Зургийн цомгийн талаар 5 асуултад хариулна уу. 1 минут орчим
+        хугацаа шаардана.
+      </p>
+    </header>
+
+    <main id="main" class="wrap survey-wrap">
+      <form id="survey" class="survey" novalidate>
+        <fieldset class="q" id="q-place" aria-describedby="e-place">
+          <legend>
+            1. Аль газрын зураг хамгийн их таалагдсан бэ?
+            <span class="req" aria-hidden="true">*</span>
+          </legend>
+          <div class="opts" id="placeOpts"></div>
+          <p class="err" id="e-place"></p>
+        </fieldset>
+
+        <fieldset class="q" id="q-rating" aria-describedby="e-rating">
+          <legend>
+            2. Цомгийг 1–5 оноогоор үнэлнэ үү
+            <span class="req" aria-hidden="true">*</span>
+          </legend>
+          <div class="rating" id="ratingOpts"></div>
+          <p class="err" id="e-rating"></p>
+        </fieldset>
+
+        <fieldset class="q" id="q-features" aria-describedby="e-features">
+          <legend>
+            3. Ямар боломжуудыг ашигласан бэ? (олныг сонгож болно)
+            <span class="req" aria-hidden="true">*</span>
+          </legend>
+          <div class="opts" id="featureOpts"></div>
+          <p class="err" id="e-features"></p>
+        </fieldset>
+
+        <fieldset class="q" id="q-ret" aria-describedby="e-ret">
+          <legend>
+            4. Энэ цомогт дахин зочлох уу?
+            <span class="req" aria-hidden="true">*</span>
+          </legend>
+          <div class="opts opts--row" id="retOpts"></div>
+          <p class="err" id="e-ret"></p>
+        </fieldset>
+
+        <div class="q">
+          <label class="q__label" for="comment">
+            5. Санал, сэтгэгдэл (заавал биш)
+          </label>
+          <textarea
+            id="comment"
+            name="comment"
+            rows="4"
+            maxlength="300"
+            placeholder="Юу таалагдсан, юуг сайжруулах вэ?"
+            aria-describedby="comment-count"
+          ></textarea>
+          <p class="hint" id="comment-count">0 / 300</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Илгээх</button>
+          <button class="btn btn--ghost" type="button" id="show-results" hidden>
+            Үр дүнг харах
+          </button>
+        </div>
+        <p class="hint">
+          Хариулт зөвхөн энэ хөтөч дээр (localStorage) хадгалагдана.
+        </p>
+      </form>
+
+      <section
+        id="results"
+        class="results"
+        aria-labelledby="res-h"
+        tabindex="-1"
+        hidden
+      >
+        <h2 id="res-h">Үр дүн</h2>
+        <p id="res-thanks" class="thanks" hidden>Баярлалаа! Таны хариулт хадгалагдлаа.</p>
+        <p id="res-summary" class="summary"></p>
+        <div class="res-grid">
+          <div>
+            <h3>Таалагдсан газар</h3>
+            <ul id="res-place" class="bars"></ul>
+          </div>
+          <div>
+            <h3>Ашигласан боломж</h3>
+            <ul id="res-features" class="bars"></ul>
+          </div>
+          <div>
+            <h3>Дахин зочлох</h3>
+            <ul id="res-ret" class="bars"></ul>
+          </div>
+        </div>
+        <h3>Сүүлийн сэтгэгдлүүд</h3>
+        <ul id="res-comments" class="comments"></ul>
+        <div class="actions">
+          <button class="btn" type="button" id="again">Дахин бөглөх</button>
+          <button class="btn btn--ghost" type="button" id="clear">
+            Бүх хариултыг арилгах
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="js/survey.js"></script>
+  </body>
+</html>

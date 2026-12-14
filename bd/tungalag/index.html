@@ -1,266 +1,406 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="mn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тунгалаг ус цэвэршүүлэгч</title>
-<meta name="description" content="Гэрийн ус цэвэршүүлэгч: 5 шатлалт урвуу осмос, ширээний загвар, шүүлтүүртэй сав. Хэмнэлтээ тооцоолж, суурилуулалт захиална уу.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<a class="skip" href="#main">Үндсэн агуулга руу шилжих</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Тунгалаг · Гэрийн ус цэвэршүүлэгч</title>
+    <meta
+      name="description"
+      content="Угаалтуурын доор суудаг 5 шатлалт ус цэвэршүүлэгч. Загвараа харьцуулж, хэмнэлтээ тооцоолоод суурилуулалт захиална уу."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Үндсэн агуулга руу шилжих</a>
 
-<header class="top">
-  <div class="top-in">
-    <a class="logo" href="#home" aria-label="Тунгалаг, нүүр хуудас">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3Z"/><path class="glint" d="M11.5 20a5 5 0 0 0 4 5"/></svg>
-      <span>Тунгалаг</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Үндсэн цэс">
-      <a href="#how">Хэрхэн шүүдэг</a>
-      <a href="#products">Бүтээгдэхүүн</a>
-      <a href="#calc">Хэмнэлт</a>
-      <a href="#faq">Түгээмэл асуулт</a>
-      <a href="#order">Захиалах</a>
-    </nav>
-    <button class="cart-btn" id="cartBtn" type="button" aria-controls="cart" aria-expanded="false">Сагс <b id="cartCount">0</b></button>
-    <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Цэс"><span></span><span></span><span></span></button>
-  </div>
-</header>
+    <header class="top">
+      <div class="top-in">
+        <a class="logo" href="#home" aria-label="Тунгалаг, нүүр хуудас">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3C16 3 6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3Z" />
+            <path class="glint" d="M11.5 20a5 5 0 0 0 4 5" />
+          </svg>
+          <span>Тунгалаг</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Үндсэн цэс">
+          <a href="#how">Хэрхэн шүүдэг</a>
+          <a href="#products">Загварууд</a>
+          <a href="#calc">Хэмнэлт</a>
+          <a href="#faq">Асуулт</a>
+          <a href="#order" class="nav-cta">Захиалах</a>
+        </nav>
+        <button class="cart-btn" id="cartBtn" type="button" aria-controls="cart" aria-expanded="false">
+          Сагс <b id="cartCount">0</b>
+        </button>
+        <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Цэс">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
 
-<main id="main">
+    <main id="main">
+      <!-- 1. Нүүр -->
+      <section class="hero" id="home">
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <h1>Цоргоноосоо шууд цэвэр ус</h1>
+            <p class="lead">
+              Тунгалаг ус цэвэршүүлэгч гал тогооны угаалтуурын доор суугаад зэв,
+              хлор, шохойг таван шатаар шүүнэ. Дахиж 19 литрийн сав зөөх
+              шаардлагагүй.
+            </p>
+            <div class="cta">
+              <a class="btn btn-main" href="#products">Загвар сонгох</a>
+              <a class="btn btn-line" href="#calc">Хэр хэмнэхээ тооцох</a>
+            </div>
+            <dl class="facts">
+              <div><dt>Хамгийн бага үнэ</dt><dd>59,000₮</dd></div>
+              <div><dt>Суурилуулалт</dt><dd>1–1.5 цаг</dd></div>
+              <div><dt>Баталгаа</dt><dd>2 жил</dd></div>
+            </dl>
+          </div>
 
-  <!-- HERO: усны шугам -->
-  <section class="hero" id="home">
-    <div class="wrap">
-      <div class="hero-top">
-        <h1>Цоргоны усаа гэртээ ундны ус болго</h1>
+          <figure class="glasses">
+            <svg viewBox="0 0 440 330" role="img" aria-labelledby="glasses-t">
+              <title id="glasses-t">Шүүхээс өмнөх булингартай ус ба шүүсний дараах тунгалаг ус</title>
+              <ellipse cx="105" cy="300" rx="78" ry="10" class="g-shadow" />
+              <ellipse cx="335" cy="300" rx="78" ry="10" class="g-shadow" />
+              <!-- зүүн аяга: цоргоны ус -->
+              <path class="w-murky" d="M48 118 L162 118 L152 276 Q151 290 137 290 L73 290 Q59 290 58 276 Z" />
+              <g class="dots">
+                <circle cx="80" cy="160" r="3" /><circle cx="118" cy="190" r="2.5" /><circle cx="96" cy="230" r="3.5" />
+                <circle cx="135" cy="150" r="2" /><circle cx="128" cy="250" r="2.8" /><circle cx="76" cy="262" r="2.2" />
+                <circle cx="104" cy="132" r="1.8" /><circle cx="141" cy="218" r="1.6" />
+              </g>
+              <path class="glass" d="M40 52 L170 52 L156 278 Q154 296 136 296 L74 296 Q56 296 54 278 Z" />
+              <!-- баруун аяга: шүүсэн ус -->
+              <path class="w-clear" d="M278 118 L392 118 L382 276 Q381 290 367 290 L303 290 Q289 290 288 276 Z" />
+              <g class="bubbles">
+                <circle cx="312" cy="250" r="4" /><circle cx="352" cy="214" r="3" /><circle cx="330" cy="168" r="2.5" />
+                <circle cx="362" cy="262" r="2.2" />
+              </g>
+              <path class="shine" d="M300 70 L296 260" />
+              <path class="glass" d="M270 52 L400 52 L386 278 Q384 296 366 296 L304 296 Q286 296 284 278 Z" />
+              <!-- гараар зурсан сум -->
+              <path class="hand" d="M176 128 C 200 86, 236 82, 262 116" />
+              <path class="hand" d="M248 114 L263 118 L262 102" />
+              <text x="219" y="72" class="hand-t" text-anchor="middle">5 шат</text>
+            </svg>
+            <figcaption>
+              <span>Цоргоноос</span>
+              <span>Тунгалаг-аар шүүсний дараа</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. Хэрхэн шүүдэг -->
+      <section class="band how" aria-labelledby="how-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="how-h">Ус хэрхэн цэвэршдэг вэ</h2>
+            <p class="sub">
+              Ус зүүнээс орж таван картриджаар дамжина. Картридж бүр дээр дарж юуг
+              шүүдгийг нь хараарай.
+            </p>
+          </div>
+          <div class="pipe" id="how" role="group" aria-label="Шүүлтүүрийн таван шат">
+            <div class="end">
+              <svg class="drop" viewBox="0 0 32 40" aria-hidden="true">
+                <path d="M16 2C16 2 3 17 3 26a13 13 0 0 0 26 0C29 17 16 2 16 2Z" fill="#c8ae7e" />
+              </svg>
+              <span>Цоргоны ус</span>
+            </div>
+            <!-- 5 шатыг script.js оруулна -->
+            <div class="end">
+              <svg class="drop" viewBox="0 0 32 40" aria-hidden="true">
+                <path d="M16 2C16 2 3 17 3 26a13 13 0 0 0 26 0C29 17 16 2 16 2Z" fill="#5fc0e0" />
+              </svg>
+              <span>Ундны ус</span>
+            </div>
+          </div>
+          <p class="pipe-cap">Ус зүүн талаас орж, баруун тал руу урсахдаа цэвэршинэ.</p>
+          <div class="info" id="info" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3. Яагаад -->
+      <section class="band why" aria-labelledby="why-h">
+        <div class="wrap why-grid">
+          <div>
+            <h2 id="why-h">Цоргоны усанд юу байдаг вэ</h2>
+            <p class="sub">
+              Ус станц дээр ариутгагдсан ч гэрт хүртлээ олон километр хуучин
+              шугамаар явдаг. Замдаа эдгээрийг дагуулж ирж болно.
+            </p>
+          </div>
+          <ul class="why-list">
+            <li>
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C20 4 8 18 8 25a12 12 0 0 0 24 0C32 18 20 4 20 4Z" /><circle cx="16" cy="26" r="1.5" /><circle cx="23" cy="30" r="1.1" /><circle cx="23.5" cy="21.5" r="1" /></svg>
+              <div>
+                <h3>Зэв ба хурдас</h3>
+                <p>Хуучин ган хоолойн зэв, шаврын нарийн хэсэг. Эхний механик шүүлтүүр барина.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C20 4 8 18 8 25a12 12 0 0 0 24 0C32 18 20 4 20 4Z" /><text x="20" y="30" text-anchor="middle">Cl</text></svg>
+              <div>
+                <h3>Хлорын амт, үнэр</h3>
+                <p>Хлор усыг ариутгадаг ч цайны амтыг өөрчилдөг. Идэвхжүүлсэн нүүрс шингээж авна.</p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 12h20v13a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8Z" /><path d="M27 16h2a5 5 0 0 1 0 10h-2" /><path d="M7 19h20" stroke-dasharray="2 3" /></svg>
+              <div>
+                <h3>Шохойжилт</h3>
+                <p>Данх, аяганд үлддэг цагаан өнгөр. Урвуу осмосын мембран эрдэс давсыг ялгана.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Загварууд -->
+      <section class="band products" id="products" aria-labelledby="prod-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="prod-h">Танд аль нь тохирох вэ</h2>
+            <p class="sub">
+              Өөрийн байртай, угаалтуурын доор зай байвал RO-5. Түрээсийн байранд
+              ширээний T-4. Эхлээд туршиж үзье гэвэл шүүлтүүртэй сав.
+            </p>
+          </div>
+          <div class="toolbar">
+            <div class="chips" id="chips" aria-label="Төрлөөр шүүх"></div>
+            <p class="note" id="apiNote" aria-live="polite">Бараа ачаалж байна…</p>
+          </div>
+          <div class="grid" id="grid"></div>
+
+          <div class="compare">
+            <h3>Загваруудыг харьцуулах</h3>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Загвар</th>
+                    <th scope="col">Төрөл</th>
+                    <th scope="col">Онцлог</th>
+                    <th scope="col" class="num">Үнэ</th>
+                    <th scope="col" class="num">Шүүлтүүрийн зардал</th>
+                  </tr>
+                </thead>
+                <tbody id="compare"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Тооцоолуур -->
+      <section class="band calc" id="calc" aria-labelledby="calc-h">
+        <div class="wrap calc-grid">
+          <form class="calc-in" id="calcForm">
+            <h2 id="calc-h">Савласан уснаас хэдийг хэмнэх вэ</h2>
+            <p class="sub">Гэр бүлийнхээ хэрэглээг оруулахад тооцоо шууд гарна.</p>
+            <div class="field">
+              <label for="ppl">Ам бүл</label>
+              <div class="range">
+                <input type="range" id="ppl" min="1" max="10" value="4" />
+                <output id="pplOut" for="ppl">4 хүн</output>
+              </div>
+            </div>
+            <div class="field">
+              <label for="lpp">Нэг хүний өдөрт уух ус, литр</label>
+              <input type="number" id="lpp" min="0.5" max="6" step="0.5" value="2" inputmode="decimal" />
+            </div>
+            <label class="check">
+              <input type="checkbox" id="cook" checked />
+              Хоол, цайндаа ч шүүсэн ус хэрэглэнэ (хүнд өдөрт 1.5 литр нэмнэ)
+            </label>
+            <div class="field">
+              <label for="p19">19 литрийн савласан усны үнэ, ₮</label>
+              <input type="number" id="p19" min="0" step="500" value="6000" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="cModel">Загвар</label>
+              <select id="cModel"></select>
+            </div>
+          </form>
+          <div class="calc-out" aria-live="polite">
+            <p class="k">Жилд хэмнэх дүн</p>
+            <p class="big" id="cSave">0₮</p>
+            <p class="pay" id="cPay"></p>
+            <div class="bars">
+              <div class="bar-row"><span>Савласан ус</span><div class="bar"><i id="bBottle"></i></div><b id="vBottle"></b></div>
+              <div class="bar-row"><span>Шүүлтүүр солих</span><div class="bar"><i id="bFilter" class="f"></i></div><b id="vFilter"></b></div>
+            </div>
+            <p class="fine" id="cLit"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Алхам -->
+      <section class="band steps" aria-labelledby="steps-h">
+        <div class="wrap">
+          <h2 id="steps-h">Захиалга хэрхэн явагдах вэ</h2>
+          <ol class="step-list">
+            <li>
+              <span class="step-n" aria-hidden="true">1</span>
+              <h3>Захиалга өгнө</h3>
+              <p>Загвараа сонгоод доорх формыг бөглөнө. Сагсанд нэмсэн бараа автоматаар орно.</p>
+            </li>
+            <li>
+              <span class="step-n" aria-hidden="true">2</span>
+              <h3>Мастер залгана</h3>
+              <p>Таны тохиромжтой өдөр, цагийг утсаар тохирно.</p>
+            </li>
+            <li>
+              <span class="step-n" aria-hidden="true">3</span>
+              <h3>Суулгаад зааж өгнө</h3>
+              <p>1–1.5 цагт суурилуулж, шүүлтүүрээ хэзээ солихыг тайлбарлана.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 7. Асуулт -->
+      <section class="band faq" id="faq" aria-labelledby="faq-h">
+        <div class="wrap narrow">
+          <h2 id="faq-h">Түгээмэл асуулт</h2>
+          <details>
+            <summary>Суурилуулалт хэр удаан үргэлжлэх вэ?</summary>
+            <p>Угаалтуурын доорх загварыг мастер 1–1.5 цагт угсарна. Ширээний загвар болон шүүлтүүртэй савыг суурилуулах шаардлагагүй.</p>
+          </details>
+          <details>
+            <summary>Урвуу осмос хэрэгтэй эрдсийг ч шүүчихдэг үү?</summary>
+            <p>Тийм, мембран усанд ууссан эрдсийн ихэнхийг ялгадаг. Эрдэс нэмж өгөхийг хүсвэл RO-7 Минерал загварын эрдэсжүүлэгч шатыг сонгоорой.</p>
+          </details>
+          <details>
+            <summary>Хаягдал ус гардаг уу?</summary>
+            <p>Гардаг. Мембран өөрийгөө угаахын тулд усны нэг хэсгийг бохирын шугам руу урсгадаг. Хэмжээ нь шугамын даралт, загвараас хамаарна.</p>
+          </details>
+          <details>
+            <summary>Шүүлтүүрээ хэзээ солих вэ?</summary>
+            <p>Механик, нүүрсэн шүүлтүүрийг 6 сар, пост нүүрсийг 12 сар, мембраныг 24 сар тутам солино. Ус шаргал өнгөтэй, урсгал удааширвал эрт солино.</p>
+          </details>
+          <details>
+            <summary>Баталгаат хугацаа хэд вэ?</summary>
+            <p>Төхөөрөмжид 2 жилийн баталгаа өгнө. Картриджууд хэрэглээний материал тул баталгаанд хамаарахгүй.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8. Захиалга -->
+      <section class="band order" id="order" aria-labelledby="order-h">
+        <div class="wrap order-grid">
+          <div class="order-text">
+            <h2 id="order-h">Суурилуулалт захиалах</h2>
+            <p class="sub">Мэдээллээ үлдээвэл мастер тантай холбогдож өдөр, цагаа тохирно.</p>
+            <ul class="ticks">
+              <li>Улаанбаатарт суурилуулалт үнэгүй</li>
+              <li>Анхны шүүлтүүр солилтод мастер очно</li>
+              <li>Төхөөрөмжид 2 жилийн баталгаа</li>
+            </ul>
+          </div>
+          <div class="formbox">
+            <form id="orderForm" class="oform" novalidate>
+              <div>
+                <label for="oName">Нэр <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="oName" autocomplete="name" aria-describedby="e-oName" />
+                <span class="err" id="e-oName"></span>
+              </div>
+              <div>
+                <label for="oPhone">Утас <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="oPhone" inputmode="numeric" autocomplete="tel" placeholder="8 оронтой" aria-describedby="e-oPhone" />
+                <span class="err" id="e-oPhone"></span>
+              </div>
+              <div>
+                <label for="oDist">Дүүрэг <span class="req" aria-hidden="true">*</span></label>
+                <select id="oDist" aria-describedby="e-oDist">
+                  <option value="">Сонгох</option>
+                  <option>Багануур</option><option>Багахангай</option><option>Баянгол</option>
+                  <option>Баянзүрх</option><option>Налайх</option><option>Сонгинохайрхан</option>
+                  <option>Сүхбаатар</option><option>Хан-Уул</option><option>Чингэлтэй</option>
+                  <option>Орон нутаг</option>
+                </select>
+                <span class="err" id="e-oDist"></span>
+              </div>
+              <div>
+                <label for="oModel">Загвар <span class="req" aria-hidden="true">*</span></label>
+                <select id="oModel" aria-describedby="e-oModel"></select>
+                <span class="err" id="e-oModel"></span>
+              </div>
+              <div class="full">
+                <label for="oDate">Суурилуулах өдөр</label>
+                <input type="date" id="oDate" aria-describedby="e-oDate" />
+                <span class="err" id="e-oDate"></span>
+              </div>
+              <div class="full">
+                <label for="oNote">Нэмэлт тайлбар</label>
+                <textarea id="oNote" rows="3" placeholder="Байрны давхар, орцны код гэх мэт"></textarea>
+              </div>
+              <div class="full form-end">
+                <button type="submit" class="btn btn-main">Захиалга бүртгэх</button>
+                <p class="fine">Од тэмдэгтэй талбарыг заавал бөглөнө.</p>
+                <p class="err form-msg" id="formMsg" role="alert"></p>
+              </div>
+            </form>
+            <div class="done" id="done" hidden tabindex="-1">
+              <h3 id="doneTitle">Захиалга бүртгэгдлээ</h3>
+              <p class="fine">Мастер тантай утсаар холбогдож суурилуулах цагаа тохирно.</p>
+              <dl id="doneList"></dl>
+              <button type="button" class="btn btn-soft" id="again">Шинэ захиалга</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
         <div>
-        <p class="lead">Таван шатлалт шүүлтүүр зэв, хлор, шохойжилт, хүнд металлыг шат дараалан ялгана. Картридж бүр дээр дарж юуг шүүдгийг нь хараарай.</p>
-        <div class="cta">
-          <a class="btn btn-main" href="#products">Загвар сонгох</a>
-          <a class="btn btn-line" href="#calc">Хэмнэлтээ тооцох</a>
+          <a class="logo" href="#home">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3C16 3 6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3Z" />
+              <path class="glint" d="M11.5 20a5 5 0 0 0 4 5" />
+            </svg>
+            <span>Тунгалаг</span>
+          </a>
+          <p class="foot-note">Гэрийн ус цэвэршүүлэгч. Улаанбаатарт үнэгүй суурилуулна.</p>
         </div>
-        </div>
+        <nav aria-label="Доод цэс">
+          <a href="#how">Хэрхэн шүүдэг</a>
+          <a href="#products">Загварууд</a>
+          <a href="#calc">Хэмнэлт</a>
+          <a href="#faq">Асуулт</a>
+          <a href="#order">Захиалах</a>
+          <a href="admin.html">Админ</a>
+        </nav>
+        <p class="fine">Энэ сайт сургалтын жишээ: брэнд, үнэ, нөхцөл нь зохиомол. © <span id="yr"></span> Тунгалаг</p>
       </div>
+    </footer>
 
-      <div class="pipe" id="how" role="group" aria-label="Шүүлтүүрийн таван шат">
-        <div class="end">
-          <svg class="drop" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2C16 2 3 17 3 26a13 13 0 0 0 26 0C29 17 16 2 16 2Z" fill="#cbb387"/></svg>
-          <span>Цоргоны ус</span>
-        </div>
-        <!-- 5 шатыг script.js оруулна -->
-        <div class="end">
-          <svg class="drop" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2C16 2 3 17 3 26a13 13 0 0 0 26 0C29 17 16 2 16 2Z" fill="#7fcbe6"/></svg>
-          <span>Ундны ус</span>
-        </div>
+    <!-- Сагс -->
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="cart" id="cart" aria-label="Сагс" aria-hidden="true">
+      <div class="cart-head">
+        <h2>Сагс</h2>
+        <button type="button" class="x" id="cartClose" aria-label="Сагс хаах">×</button>
       </div>
-      <p class="pipe-cap">Ус зүүн талаас орж, баруун тал руу урсахдаа цэвэршинэ.</p>
-      <div class="info" id="info" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- ЯАГААД -->
-  <section class="band why" aria-labelledby="why-h">
-    <div class="wrap">
-      <h2 id="why-h">Цоргоны усанд юу байж болох вэ</h2>
-      <p class="sub">Ус ариутгагдсан ч гэрт хүртлээ олон километр шугамаар явдаг. Замдаа дараах зүйлсийг дагуулж ирж болно.</p>
-      <div class="why-grid">
-        <div class="why-item">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C20 4 8 18 8 25a12 12 0 0 0 24 0C32 18 20 4 20 4Z"/><circle cx="16" cy="26" r="1.5"/><circle cx="23" cy="30" r="1.1"/><circle cx="23.5" cy="21.5" r="1"/></svg>
-          <h3>Зэв ба хурдас</h3>
-          <p>Ус хуучин ган шугамаар удаан явахдаа зэв, шаврын нарийн хэсэг дагуулж ирдэг. Эхний механик шүүлтүүр үүнийг барина.</p>
-        </div>
-        <div class="why-item">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C20 4 8 18 8 25a12 12 0 0 0 24 0C32 18 20 4 20 4Z"/><text x="20" y="30" text-anchor="middle" font-family="Golos Text, sans-serif" font-size="10" font-weight="600" fill="currentColor" stroke="none">Cl</text></svg>
-          <h3>Хлорын амт, үнэр</h3>
-          <p>Хлор усыг ариутгадаг ч цай, кофены амтыг өөрчилдөг. Идэвхжүүлсэн нүүрс хлорыг шингээж авна.</p>
-        </div>
-        <div class="why-item">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h20v13a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8Z"/><path d="M27 16h2a5 5 0 0 1 0 10h-2"/><path d="M7 19h20" stroke-dasharray="2 3"/><path d="M14 4c-1 2 1 3 0 5M20 4c-1 2 1 3 0 5"/></svg>
-          <h3>Шохойжилт</h3>
-          <p>Хатуу ус данх, аяганд цагаан өнгөр үлдээж, цахилгаан хэрэгслийн насыг богиносгодог. Урвуу осмосын мембран эрдэс давсыг ялгана.</p>
-        </div>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="cart-foot">
+        <div class="tot"><span>Нийт</span><b id="cartTotal">0₮</b></div>
+        <a href="#order" class="btn btn-main" id="cartOrder">Захиалга руу шилжих</a>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <!-- БҮТЭЭГДЭХҮҮН -->
-  <section class="band alt" id="products" aria-labelledby="prod-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="prod-h">Загвараа сонгоорой</h2>
-        <p class="note" id="apiNote" aria-live="polite">Бараа ачаалж байна…</p>
-      </div>
-      <div class="chips" id="chips" aria-label="Төрлөөр шүүх"></div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
-
-  <!-- ТООЦООЛУУР -->
-  <section class="band calc" id="calc" aria-labelledby="calc-h">
-    <div class="wrap calc-grid">
-      <form class="calc-in" id="calcForm">
-        <h2 id="calc-h">Савласан уснаас хэдийг хэмнэх вэ</h2>
-        <p class="sub">Гэр бүлийнхээ хэрэглээг оруулахад тооцоо шууд шинэчлэгдэнэ.</p>
-        <div class="field">
-          <label for="ppl">Ам бүл</label>
-          <div class="range"><input type="range" id="ppl" min="1" max="10" value="4"><output id="pplOut" for="ppl">4 хүн</output></div>
-        </div>
-        <div class="field">
-          <label for="lpp">Нэг хүний өдөрт уух ус, литр</label>
-          <input type="number" id="lpp" min="0.5" max="6" step="0.5" value="2" inputmode="decimal">
-        </div>
-        <label class="check"><input type="checkbox" id="cook" checked> Хоол, цайндаа ч шүүсэн ус хэрэглэнэ (хүнд өдөрт 1.5 литр нэмнэ)</label>
-        <div class="field">
-          <label for="p19">19 литрийн савласан усны үнэ, ₮</label>
-          <input type="number" id="p19" min="0" step="500" value="6000" inputmode="numeric">
-        </div>
-        <div class="field">
-          <label for="cModel">Загвар</label>
-          <select id="cModel"></select>
-        </div>
-      </form>
-      <div class="calc-out" aria-live="polite">
-        <p class="k">Жилд хэмнэх дүн</p>
-        <p class="big" id="cSave">0₮</p>
-        <p class="pay" id="cPay"></p>
-        <div class="bars">
-          <div class="bar-row"><span>Савласан ус</span><div class="bar"><i id="bBottle"></i></div><b id="vBottle"></b></div>
-          <div class="bar-row"><span>Шүүлтүүр солих</span><div class="bar"><i id="bFilter" class="f"></i></div><b id="vFilter"></b></div>
-        </div>
-        <p class="fine" id="cLit"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- АСУУЛТ -->
-  <section class="band alt faq" id="faq" aria-labelledby="faq-h">
-    <div class="wrap narrow">
-      <h2 id="faq-h">Түгээмэл асуулт</h2>
-      <details>
-        <summary>Суурилуулалт хэр удаан үргэлжлэх вэ?</summary>
-        <p>Угаалтуурын доорх загварыг мастер 1–1.5 цагт угсарна. Ширээний загвар болон шүүлтүүртэй савыг суурилуулах шаардлагагүй.</p>
-      </details>
-      <details>
-        <summary>Урвуу осмос хэрэгтэй эрдсийг ч шүүчихдэг үү?</summary>
-        <p>Тийм, мембран усанд ууссан эрдсийн ихэнхийг ялгадаг. Эрдэс нэмж өгөхийг хүсвэл RO-7 Минерал загварын эрдэсжүүлэгч шатыг сонгоорой.</p>
-      </details>
-      <details>
-        <summary>Хаягдал ус гардаг уу?</summary>
-        <p>Гардаг. Мембран өөрийгөө угаахын тулд усны нэг хэсгийг бохирын шугам руу урсгадаг. Хэмжээ нь шугамын даралт, загвараас хамаарна.</p>
-      </details>
-      <details>
-        <summary>Шүүлтүүрээ хэзээ солих вэ?</summary>
-        <p>Механик, нүүрсэн шүүлтүүрийг 6 сар, пост нүүрсийг 12 сар, мембраныг 24 сар тутам солино. Ус шаргал өнгөтэй, урсгал удааширвал эрт солино.</p>
-      </details>
-      <details>
-        <summary>Баталгаат хугацаа хэд вэ?</summary>
-        <p>Төхөөрөмжид 2 жилийн баталгаа өгнө. Картриджууд хэрэглээний материал тул баталгаанд хамаарахгүй.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- ЗАХИАЛГА -->
-  <section class="band order" id="order" aria-labelledby="order-h">
-    <div class="wrap order-grid">
-      <div class="order-text">
-        <h2 id="order-h">Суурилуулалт захиалах</h2>
-        <p class="sub">Мэдээллээ үлдээвэл мастер тантай холбогдож өдөр, цагаа тохирно.</p>
-        <ul class="ticks">
-          <li>Улаанбаатарт суурилуулалт үнэгүй</li>
-          <li>Анхны шүүлтүүр солилтод мастер очно</li>
-          <li>Төхөөрөмжид 2 жилийн баталгаа</li>
-        </ul>
-      </div>
-      <div class="formbox">
-        <form id="orderForm" class="oform" novalidate>
-          <div>
-            <label for="oName">Нэр <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="oName" autocomplete="name" aria-describedby="e-oName">
-            <span class="err" id="e-oName"></span>
-          </div>
-          <div>
-            <label for="oPhone">Утас <span class="req" aria-hidden="true">*</span></label>
-            <input type="tel" id="oPhone" inputmode="numeric" autocomplete="tel" placeholder="8 оронтой" aria-describedby="e-oPhone">
-            <span class="err" id="e-oPhone"></span>
-          </div>
-          <div>
-            <label for="oDist">Дүүрэг <span class="req" aria-hidden="true">*</span></label>
-            <select id="oDist" aria-describedby="e-oDist">
-              <option value="">Сонгох</option>
-              <option>Багануур</option><option>Багахангай</option><option>Баянгол</option>
-              <option>Баянзүрх</option><option>Налайх</option><option>Сонгинохайрхан</option>
-              <option>Сүхбаатар</option><option>Хан-Уул</option><option>Чингэлтэй</option>
-              <option>Орон нутаг</option>
-            </select>
-            <span class="err" id="e-oDist"></span>
-          </div>
-          <div>
-            <label for="oModel">Загвар <span class="req" aria-hidden="true">*</span></label>
-            <select id="oModel" aria-describedby="e-oModel"></select>
-            <span class="err" id="e-oModel"></span>
-          </div>
-          <div class="full">
-            <label for="oDate">Суурилуулах өдөр</label>
-            <input type="date" id="oDate" aria-describedby="e-oDate">
-            <span class="err" id="e-oDate"></span>
-          </div>
-          <div class="full">
-            <label for="oNote">Нэмэлт тайлбар</label>
-            <textarea id="oNote" rows="3" placeholder="Байрны давхар, орцны код гэх мэт"></textarea>
-          </div>
-          <div class="full form-end">
-            <button type="submit" class="btn btn-main">Захиалга бүртгэх</button>
-            <p class="fine">Од тэмдэгтэй талбарыг заавал бөглөнө.</p>
-            <p class="err form-msg" id="formMsg" role="alert"></p>
-          </div>
-        </form>
-        <div class="done" id="done" hidden tabindex="-1">
-          <h3 id="doneTitle">Захиалга бүртгэгдлээ</h3>
-          <p class="fine">Мастер тантай утсаар холбогдож суурилуулах цагаа тохирно.</p>
-          <dl id="doneList"></dl>
-          <button type="button" class="btn btn-soft" id="again">Шинэ захиалга</button>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a class="logo" href="#home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C16 3 6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3Z"/><path class="glint" d="M11.5 20a5 5 0 0 0 4 5"/></svg>
-      <span>Тунгалаг</span>
-    </a>
-    <nav aria-label="Доод цэс">
-      <a href="#how">Хэрхэн шүүдэг</a>
-      <a href="#products">Бүтээгдэхүүн</a>
-      <a href="#calc">Хэмнэлт</a>
-      <a href="#faq">Түгээмэл асуулт</a>
-      <a href="#order">Захиалах</a>
-    </nav>
-    <p class="fine">Энэ сайт сургалтын жишээ: брэнд, үнэ, нөхцөл нь зохиомол. © <span id="yr"></span> Тунгалаг</p>
-  </div>
-</footer>
-
-<!-- САГС -->
-<div class="scrim" id="scrim" hidden></div>
-<aside class="cart" id="cart" aria-label="Сагс" aria-hidden="true">
-  <div class="cart-head">
-    <h2>Сагс</h2>
-    <button type="button" class="x" id="cartClose" aria-label="Сагс хаах">×</button>
-  </div>
-  <ul class="cart-list" id="cartList"></ul>
-  <div class="cart-foot">
-    <div class="tot"><span>Нийт</span><b id="cartTotal">0₮</b></div>
-    <a href="#order" class="btn btn-main" id="cartOrder">Захиалга руу шилжих</a>
-  </div>
-</aside>
-
-<script src="js/script.js"></script>
-</body>
+    <script src="js/script.js"></script>
+  </body>
 </html>

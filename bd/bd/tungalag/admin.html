@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Тунгалаг · Захиалгууд</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .admin {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px max(5vw, 20px) 64px;
+      }
+      .admin h1 {
+        margin-bottom: 8px;
+      }
+      .keyrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-end;
+        margin: 24px 0 8px;
+      }
+      .keyrow label {
+        display: grid;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .keyrow input {
+        min-width: 260px;
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin: 16px 0;
+        color: var(--mute);
+      }
+      .stats b {
+        color: var(--ink);
+      }
+      .tbl-wrap {
+        overflow-x: auto;
+        border-top: 1px solid var(--line);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 500;
+        color: var(--mute);
+        white-space: nowrap;
+      }
+      td.num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      td select {
+        min-height: 40px;
+      }
+      tr.cancelled td {
+        color: var(--mute);
+        text-decoration: line-through;
+      }
+      tr.cancelled td:last-child {
+        text-decoration: none;
+      }
+      .msg {
+        min-height: 1.5em;
+        color: var(--err);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="admin">
+      <p><a href="./">Сайт руу буцах</a></p>
+      <h1>Захиалгууд</h1>
+      <p class="sub">
+        Өгөгдөл SQL Server-ийн <code>TungalagDB.dbo.Orders</code> хүснэгтээс
+        ирнэ. Төлөвийг сольход шууд хадгална.
+      </p>
+
+      <form id="keyForm" class="keyrow">
+        <label
+          >Админ түлхүүр (.env-ийн ADMIN_KEY)
+          <input
+            id="key"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <button class="btn btn-main" type="submit">Харах</button>
+        <button class="btn btn-line" type="button" id="refresh" hidden>
+          Шинэчлэх
+        </button>
+      </form>
+      <p id="msg" class="msg" role="alert"></p>
+
+      <div id="stats" class="stats" hidden></div>
+      <div class="tbl-wrap">
+        <table id="tbl" hidden>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Огноо</th>
+              <th>Нэр</th>
+              <th>Утас</th>
+              <th>Дүүрэг</th>
+              <th>Бараа</th>
+              <th>Нийт</th>
+              <th>Суурилуулах</th>
+              <th>Тайлбар</th>
+              <th>Төлөв</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
+
+//H-een5CxHzzt
