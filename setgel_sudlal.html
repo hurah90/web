@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сэтгэл судлал ба миний мэргэжил</title>
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --card: #fff;
+        --ink: #1d2433;
+        --mute: #5d6678;
+        --line: #e3e6ee;
+        --acc: #4f46e5;
+        --acc2: #e0e7ff;
+        --ok: #16a34a;
+        --bad: #dc2626;
+        --warn: #d97706;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12141c;
+          --card: #1b1f2b;
+          --ink: #eef0f6;
+          --mute: #9aa3b5;
+          --line: #2c3243;
+          --acc: #818cf8;
+          --acc2: #262b4a;
+          --ok: #4ade80;
+          --bad: #f87171;
+          --warn: #fbbf24;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.55 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px 16px 60px;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 8px 0 4px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0 0 10px;
+      }
+      .sub {
+        color: var(--mute);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        background: var(--acc2);
+        color: var(--acc);
+        border-radius: 99px;
+        padding: 2px 10px;
+        margin-bottom: 8px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 99px;
+        padding: 7px 14px;
+      }
+      .chip.on {
+        background: var(--acc);
+        color: #fff;
+        border-color: var(--acc);
+      }
+      .prim {
+        background: var(--acc);
+        color: #fff;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 18px;
+      }
+      .concept {
+        border-left: 3px solid var(--acc);
+        padding: 2px 0 2px 12px;
+        margin: 12px 0;
+      }
+      .concept b {
+        display: block;
+      }
+      #pads {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        max-width: 320px;
+        margin: 14px auto;
+      }
+      .pad {
+        height: 110px;
+        border: 0;
+        border-radius: 14px;
+        opacity: 0.45;
+        transition:
+          opacity 0.15s,
+          transform 0.15s;
+      }
+      .pad.lit {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+      .pad:disabled {
+        cursor: default;
+      }
+      .stat {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        color: var(--mute);
+      }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin: 6px 0;
+      }
+      .opt.ok {
+        border-color: var(--ok);
+        background: color-mix(in srgb, var(--ok) 15%, var(--card));
+      }
+      .opt.bad {
+        border-color: var(--bad);
+        background: color-mix(in srgb, var(--bad) 15%, var(--card));
+      }
+      .exp {
+        font-size: 14px;
+        color: var(--mute);
+        margin-top: 6px;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 99px;
+        background: var(--line);
+        overflow: hidden;
+        margin: 8px 0;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--acc);
+        width: 0;
+        transition: width 0.3s;
+      }
+      .scale {
+        display: flex;
+        gap: 6px;
+        margin: 6px 0 14px;
+      }
+      .scale button {
+        flex: 1;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 8px;
+        padding: 8px 0;
+      }
+      .scale button.on {
+        background: var(--acc);
+        color: #fff;
+        border-color: var(--acc);
+      }
+      .small {
+        font-size: 13px;
+        color: var(--mute);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="tag">Сэтгэл судлал · 15-р долоо хоног</span>
+      <h1>Сэтгэл судлал ба миний мэргэжил</h1>
+      <p class="sub">
+        Мэргэжлээ сонгоод холбогдох сэтгэл зүйн ойлголтыг үзэж, санах ойн
+        тоглоом тоглож, мэдлэгээ шалгаад, өөрийн ажлын ачааллыг үнэл.
+      </p>
+
+      <section class="card" id="s1">
+        <h2>1. Миний мэргэжил</h2>
+        <p class="small">Мэргэжлээ сонгоно уу:</p>
+        <div class="chips" id="prof"></div>
+        <div id="profOut"></div>
+      </section>
+
+      <section class="card" id="s2">
+        <h2>2. Санах ойн тоглоом</h2>
+        <p>
+          Дарааллыг харж, яг адилхаар давтана. Ажлын санах ой ойролцоогоор 7±2
+          нэгж мэдээлэл барьдаг тул 7–8 түвшнээс хойш хүндэрнэ.
+        </p>
+        <div class="stat">
+          <span>Түвшин: <b id="lvl">0</b></span
+          ><span>Хамгийн сайн: <b id="best">0</b></span>
+        </div>
+        <div id="pads"></div>
+        <p id="gmsg" class="small" style="text-align: center">
+          Эхлүүлэхийн тулд товч дарна уу.
+        </p>
+        <div style="text-align: center">
+          <button class="prim" id="start">Эхлэх</button>
+        </div>
+      </section>
+
+      <section class="card" id="s3">
+        <h2>3. Мэдлэгийн шалгалт</h2>
+        <div class="bar"><i id="qbar"></i></div>
+        <div id="quiz"></div>
+      </section>
+
+      <section class="card" id="s4">
+        <h2>4. Ажлын ачааллаа үнэл</h2>
+        <p class="small">
+          1 = огт үгүй, 5 = маш их. Энэ нь оношлогоо биш, зөвхөн өөрийгөө
+          ажиглах хялбар хэрэгсэл.
+        </p>
+        <div id="self"></div>
+        <button class="prim" id="calc">Үр дүн харах</button>
+        <div id="selfOut" style="margin-top: 12px"></div>
+      </section>
+    </main>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      /* 1. Профессууд */
+      const PROF = {
+        "Мэдээллийн технологи": [
+          [
+            "Ажлын санах ой ба анхаарал",
+            "Код бичих үед тасалдал гарвал үүсгэсэн «сэтгэлгээний бүтэц» нурдаг. Мэдэгдлийг хаах, төвлөрсөн цаг гаргах нь бүтээмжийг өсгөнө.",
+          ],
+          [
+            "Хикийн хууль (UX)",
+            "Сонголтын тоо олширох тусам шийдвэр гаргах хугацаа уртасдаг. Хэрэглэгчийн интерфэйсийг энгийн байлгах үндэслэл.",
+          ],
+          [
+            "Стресс ба burnout",
+            "Deadline, шөнийн ажил, тасралтгүй суралцах шахалт нь ядаргааг хуримтлуулдаг.",
+          ],
+        ],
+        "Эдийн засаг, санхүү": [
+          [
+            "Танин мэдэхүйн хазайлт",
+            "Anchoring, алдагдлаас айх (loss aversion) зэрэг нь хөрөнгө оруулалтын шийдвэрийг гажуудуулдаг.",
+          ],
+          [
+            "Зан үйлийн эдийн засаг",
+            "Канеман, Тверский нар хүн үргэлж оновчтой шийдвэр гаргадаггүйг харуулсан.",
+          ],
+          [
+            "Эрсдэлийн хандлага",
+            "Хүмүүсийн эрсдэлд хандах байдал нөхцөл (ашиг эсвэл алдагдал) хэрхэн илэрхийлэгдсэнээс хамаардаг.",
+          ],
+        ],
+        Боловсрол: [
+          [
+            "Дотоод ба гадаад урам зориг",
+            "Дотоод урам зориг (сонирхол) удаан үргэлжилдэг, шагнал дээр суурилсан гадаад урам зориг түр зуурынх.",
+          ],
+          [
+            "Пиаже, Выготский",
+            "Хүүхдийн хөгжлийн үе шат болон «ойрын хөгжлийн бүс»-д тохирсон даалгавар өгөх.",
+          ],
+          [
+            "Тараан давтлага",
+            "Давтлагыг хугацаанд нь тараахад урт хугацааны санах ойд илүү сайн тогтдог.",
+          ],
+        ],
+        "Эрүүл мэнд": [
+          [
+            "Эмпати ба харилцаа",
+            "Өвчтөнтэй итгэлцэл бий болгох нь эмчилгээний дагаж мөрдөлтийг сайжруулдаг.",
+          ],
+          [
+            "Стресс ба тэсвэрлэх чадвар",
+            "Өвчин, эмчилгээний үеийн сэтгэл хөдлөлд дэмжлэг үзүүлэх.",
+          ],
+          [
+            "Зан үйлийн өөрчлөлт",
+            "Хэвшмэл зуршил өөрчлөхөд зорилго тавих, жижиг алхмаар урагшлах арга ашигладаг.",
+          ],
+        ],
+        Менежмент: [
+          [
+            "Маслоугийн хэрэгцээний шатлал",
+            "Ажилтны суурь хэрэгцээ хангагдсаны дараа л хөгжил, өөрийгөө илэрхийлэх хэрэгцээ чухал болно.",
+          ],
+          [
+            "Херцбергийн хоёр хүчин зүйл",
+            "Цалин, нөхцөл нь бухимдлыг бууруулдаг ч урам зориг өгдөг нь амжилт, хариуцлага, хөгжил.",
+          ],
+          [
+            "Баг ба зөрчил",
+            "Багийн үүрэг, харилцааны хэв маяг, зөрчил шийдвэрлэх ур чадвар нь үр дүнд шууд нөлөөлнө.",
+          ],
+        ],
+      };
+      const prof = $("#prof");
+      Object.keys(PROF).forEach((k, i) => {
+        const b = document.createElement("button");
+        b.className = "chip";
+        b.textContent = k;
+        b.onclick = () => showProf(k, b);
+        prof.appendChild(b);
+        if (i === 0) showProf(k, b);
+      });
+      function showProf(k, btn) {
+        document
+          .querySelectorAll("#prof .chip")
+          .forEach((c) => c.classList.remove("on"));
+        btn.classList.add("on");
+        $("#profOut").innerHTML = PROF[k]
+          .map(([t, d]) => `<div class="concept"><b>${t}</b>${d}</div>`)
+          .join("");
+      }
+      /* 2. Санах ойн тоглоом */
+      const COL = ["#ef4444", "#3b82f6", "#22c55e", "#eab308"];
+      const pads = $("#pads");
+      const padEls = COL.map((c, i) => {
+        const b = document.createElement("button");
+        b.className = "pad";
+        b.style.background = c;
+        b.disabled = true;
+        b.setAttribute("aria-label", "Товч " + (i + 1));
+        b.onclick = () => press(i);
+        pads.appendChild(b);
+        return b;
+      });
+      let seq = [],
+        pos = 0,
+        accept = false,
+        lvl = 0,
+        best = 0;
+      try {
+        best = +localStorage.getItem("psyBest") || 0;
+      } catch (e) {}
+      $("#best").textContent = best;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      async function flash(i, ms = 420) {
+        padEls[i].classList.add("lit");
+        await sleep(ms);
+        padEls[i].classList.remove("lit");
+        await sleep(160);
+      }
+      $("#start").onclick = () => {
+        seq = [];
+        lvl = 0;
+        next();
+      };
+      async function next() {
+        accept = false;
+        pos = 0;
+        seq.push(Math.floor(Math.random() * 4));
+        lvl = seq.length;
+        $("#lvl").textContent = lvl;
+        $("#gmsg").textContent = "Анхааралтай хар...";
+        $("#start").disabled = true;
+        padEls.forEach((p) => (p.disabled = true));
+        await sleep(500);
+        for (const i of seq) await flash(i);
+        $("#gmsg").textContent = "Одоо чиний ээлж!";
+        padEls.forEach((p) => (p.disabled = false));
+        accept = true;
+      }
+      async function press(i) {
+        if (!accept) return;
+        flash(i, 200);
+        if (seq[pos] !== i) {
+          accept = false;
+          padEls.forEach((p) => (p.disabled = true));
+          const score = seq.length - 1;
+          if (score > best) {
+            best = score;
+            $("#best").textContent = best;
+            try {
+              localStorage.setItem("psyBest", best);
+            } catch (e) {}
+          }
+          $("#gmsg").textContent =
+            `Алдлаа. Чи ${score} түвшин давлаа.` +
+            (score >= 7
+              ? " Энэ нь ажлын санах ойн дундаж хэмжээнээс дээгүүр байна."
+              : "");
+          $("#start").disabled = false;
+          $("#start").textContent = "Дахин эхлэх";
+          return;
+        }
+        pos++;
+        if (pos === seq.length) {
+          accept = false;
+          await sleep(600);
+          next();
+        }
+      }
+      /* 3. Шалгалт */
+      const Q = [
+        [
+          "Ажлын санах ойн багтаамж ойролцоогоор хэд вэ?",
+          ["3±1 нэгж", "7±2 нэгж", "15±3 нэгж", "Хязгааргүй"],
+          1,
+          "Миллерийн «7±2» дүрэм.",
+        ],
+        [
+          "Шинэ мэдээллийг урт хугацааны санах ойд тогтооход гол үүрэгтэй бүтэц?",
+          ["Гиппокамп", "Тархины иш", "Нугас", "Дух"],
+          0,
+          "Гиппокамп шинэ мэдээллийг бүртгэж тогтоодог.",
+        ],
+        [
+          "Тараан давтлага (spaced repetition) гэж?",
+          [
+            "Нэг дор шөнөжин давтах",
+            "Давтлагыг хугацаанд нь тараан хийх",
+            "Зөвхөн уншиж давтах",
+            "Огт давтахгүй байх",
+          ],
+          1,
+          "Тараасан давтлага урт хугацааны санах ойг хамгийн сайн бэхжүүлдэг.",
+        ],
+        [
+          "Маслоугийн шатлалын хамгийн дээд түвшин?",
+          [
+            "Аюулгүй байдал",
+            "Хайр, хамт олон",
+            "Өөрийгөө хөгжүүлэх",
+            "Физиологийн хэрэгцээ",
+          ],
+          2,
+          "Өөрийгөө хөгжүүлэх (self-actualization).",
+        ],
+        [
+          "Дотоод урам зориг гэж?",
+          [
+            "Шагнал авахын тулд ажиллах",
+            "Ажлаас өөрөөс нь таашаал авч хийх",
+            "Шийтгэлээс айх",
+            "Бусдыг дууриах",
+          ],
+          1,
+          "Үйл ажиллагаа өөрөө урам зориг болдог.",
+        ],
+        [
+          "Burnout-ийн гол шинж аль нь вэ?",
+          [
+            "Хэт их эрч хүч",
+            "Сэтгэл хөдлөлийн ядрал, ажлаас ангид болох",
+            "Зөвхөн нойр хүрэхгүй байх",
+            "Ажлын цалин нэмэгдэх",
+          ],
+          1,
+          "Сэтгэл хөдлөлийн ядрал, ажлаас холдох, үр бүтээмж буурах нь гол шинж.",
+        ],
+        [
+          "Хикийн хууль юуг хэлдэг вэ?",
+          [
+            "Сонголт олон байх тусам шийдвэр удаан гардаг",
+            "Хурд ихсэх тусам алдаа бага",
+            "Санах ой нас ахих тусам өснө",
+            "Урам зориг шагналаас хамаарна",
+          ],
+          0,
+          "Сонголтын тоо нэмэгдэх тусам шийдвэр гаргах хугацаа нэмэгддэг.",
+        ],
+        [
+          "Пиажегийн «хадгалагдлын» ойлголт аль үе шатанд бүрэлддэг вэ?",
+          [
+            "Мэдрэхүй-хөдөлгөөний",
+            "Үйлдлийн өмнөх",
+            "Тодорхой үйлдлийн (7–11 нас)",
+            "Албан ёсны үйлдлийн",
+          ],
+          2,
+          "Тодорхой үйлдлийн үе шатанд хүүхэд хэмжээ хадгалагдахыг ойлгодог.",
+        ],
+      ];
+      let qi = 0,
+        score = 0;
+      function renderQ() {
+        const box = $("#quiz");
+        $("#qbar").style.width = (qi / Q.length) * 100 + "%";
+        if (qi >= Q.length) {
+          const pct = Math.round((score / Q.length) * 100);
+          box.innerHTML = `<p><b>Үр дүн: ${score}/${Q.length} (${pct}%)</b></p><p>${pct >= 75 ? "Маш сайн! Үндсэн ойлголтуудыг сайн эзэмшсэн байна." : pct >= 50 ? "Дундаж. Алдсан асуултуудын тайлбарыг дахин унш." : "Дахин оролд. Эхний хэсгийн ойлголтуудыг эргэн харна уу."}</p><button class="prim" id="again">Дахин өгөх</button>`;
+          $("#again").onclick = () => {
+            qi = 0;
+            score = 0;
+            renderQ();
+          };
+          return;
+        }
+        const [q, o, a, e] = Q[qi];
+        box.innerHTML =
+          `<p class="small">Асуулт ${qi + 1}/${Q.length}</p><p><b>${q}</b></p>` +
+          o
+            .map((t, i) => `<button class="opt" data-i="${i}">${t}</button>`)
+            .join("") +
+          `<div class="exp" id="exp"></div>`;
+        box.querySelectorAll(".opt").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const i = +b.dataset.i;
+              box.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
+              box.querySelectorAll(".opt")[a].classList.add("ok");
+              if (i !== a) b.classList.add("bad");
+              else score++;
+              $("#exp").innerHTML =
+                e + '<br><br><button class="prim" id="nx">Дараах</button>';
+              $("#nx").onclick = () => {
+                qi++;
+                renderQ();
+              };
+            }),
+        );
+      }
+      renderQ();
+      /* 4. Өөрийгөө үнэлэх */
+      const S = [
+        "Ажлаасаа гарсны дараа ч ажлынхаа тухай бодсоор байдаг",
+        "Унтах хугацаа хүрэлцдэггүй",
+        "Өмнө нь сонирхдог байсан зүйлдээ сонирхол буурсан",
+        "Ажлын хугацаа дөхөхөд маш их түгшдэг",
+        "Амралтаараа сэргэж чаддаггүй",
+        "Ажлынхаа үр дүнд сэтгэл ханамжгүй байдаг",
+      ];
+      const ans = Array(S.length).fill(0);
+      $("#self").innerHTML = S.map(
+        (t, i) =>
+          `<p>${i + 1}. ${t}</p><div class="scale" data-i="${i}">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}">${n}</button>`).join("")}</div>`,
+      ).join("");
+      document.querySelectorAll(".scale").forEach((sc) =>
+        sc.querySelectorAll("button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              ans[+sc.dataset.i] = +b.dataset.n;
+              sc.querySelectorAll("button").forEach((x) =>
+                x.classList.toggle("on", x === b),
+              );
+            }),
+        ),
+      );
+      $("#calc").onclick = () => {
+        if (ans.includes(0)) {
+          $("#selfOut").innerHTML =
+            '<p style="color:var(--warn)">Бүх асуултад хариулна уу.</p>';
+          return;
+        }
+        const t = ans.reduce((a, b) => a + b, 0);
+        const [lv, adv] =
+          t <= 13
+            ? [
+                "Бага",
+                "Ачаалал хэвийн байна. Одоогийн амрах, унтах дэглэмээ хадгал.",
+              ]
+            : t <= 21
+              ? [
+                  "Дунд",
+                  "Ачаалал нэмэгдэж байна. Тогтмол амрах, хөдөлгөөн хийх, ажлын цаг хязгаарлах нь тустай.",
+                ]
+              : [
+                  "Өндөр",
+                  "Ачаалал өндөр байна. Ажлын ачааллаа багасгах, найз нөхөд, ойр дотнын хүнтэйгээ ярилцах, шаардлагатай бол сэтгэл зүйч, эмчид хандахыг зөвлөж байна.",
+                ];
+        $("#selfOut").innerHTML =
+          `<p><b>Нийт: ${t}/30 — ${lv} түвшин</b></p><div class="bar"><i style="width:${((t - 6) / 24) * 100}%"></i></div><p>${adv}</p>`;
+      };
+    </script>
+  </body>
+</html>
